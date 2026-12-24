@@ -1,0 +1,118 @@
+name: PT-BR systematic possessive revision
+on:
+  push:
+    branches: [ci/pt-br-catalog-full]
+    paths: ['.github/workflows/pt-br-grammar-revision.yml', 'tools/pt-grammar-revision.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ptbr-grammar-review
+  cancel-in-progress: true
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: ci
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/pt-grammar-revision.py
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6de331b0cf87395450b78750a131e9478f1f326d
+          path: target
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source-data.json
+            /content/catalog.json.gz
+            /content/human-history.json
+            /content/museum-locales/pt.json
+            /tools/project-reviewed-locales.py
+          persist-credentials: false
+      - name: Identify suspect fields and apply safe spacing changes
+        run: python3 ci/tools/pt-grammar-revision.py prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptbr-grammar-input
+          path: input/
+          retention-days: 7
+  translate:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: ci
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/pt-grammar-revision.py
+            /tools/pt-br-full-catalog.py
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptbr-grammar-input
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptbr-model
+          repository: JohnnyLove007/Pixel-Museum
+          run-id: 51648727410
+          github-token: ${{ github.token }}
+          path: model
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check ctranslate2==4.6.0 transformers==4.52.4 sentencepiece==0.2.0 sacremoses==0.1.1
+      - name: Retranslate flagged fields from normalized source
+        run: .venv/bin/python ci/tools/pt-grammar-revision.py translate --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptbr-grammar-part-${{ matrix.shard }}
+          path: parts/
+          retention-days: 7
+  assemble:
+    needs: translate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: ci
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/pt-grammar-revision.py
+            /tools/project-reviewed-locales.py
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptbr-grammar-input
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ptbr-grammar-part-*
+          merge-multiple: true
+          path: parts
+      - name: Validate source-bound candidate and report unresolved fields
+        run: python3 ci/tools/pt-grammar-revision.py finalize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptbr-grammar-review-candidate
+          path: output/
+          retention-days: 14
+          if-no-files-found: error
