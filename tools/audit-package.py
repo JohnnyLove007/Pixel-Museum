@@ -30,7 +30,7 @@ assert param["localizedParameters"]["defaultLanguage"] == "en-US"
 expected_content={"catalog.json", "credits.json", "locales", "ui-locales", "culture-memories.json"}
 if not args.vertical_slice or (folder/"content/human-history.json").is_file():expected_content.add("human-history.json")
 assert {p.name for p in (folder/"content").iterdir()}==expected_content
-for locale in ("en", "it", "es", "fr", "de"):
+for locale in ("en", "it", "es", "fr", "de", "pt"):
     for directory in ("locales", "ui-locales"):
         document=json.loads((folder/"content"/directory/(locale+".json")).read_text(encoding="utf-8"))
         assert isinstance(document,dict)

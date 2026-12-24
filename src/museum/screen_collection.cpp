@@ -21,12 +21,11 @@ void Screen::handle_language_choice(const hui::InputFrame& input,hui::ui::Feedba
     using hui::Action;using hui::Direction;using hui::audio::Cue;
     if(input.focus_lost||!input.connected)return;
     const int previous=language_focus_;
-    if(input.nav==Direction::down||input.nav==Direction::right)language_focus_=std::min(4,language_focus_+1);
+    if(input.nav==Direction::down||input.nav==Direction::right)language_focus_=std::min(i18n::language_count-1,language_focus_+1);
     if(input.nav==Direction::up||input.nav==Direction::left)language_focus_=std::max(0,language_focus_-1);
     if(previous!=language_focus_)feedback.play(Cue::focus);
     if(input.is_pressed(Action::confirm)){
-        static constexpr const char* locales[]={"en","it","es","fr","de"};
-        language_=locales[language_focus_];language_chosen_=true;language_choice_=false;
+        language_=i18n::language_codes[language_focus_];language_chosen_=true;language_choice_=false;
         theme_choice_=true;theme_confirming_=false;theme_confirm_progress_=0;
         apply_language();save_settings();feedback.play(Cue::select);
     }

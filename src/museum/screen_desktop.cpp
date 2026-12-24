@@ -494,7 +494,7 @@ bool Screen::handle_desktop_input(InputFrame&i,ui::Feedback&f){
     const auto&p=i.pointer;const bool click=p.primary_pressed,point=p.available&&(click||p.moved);
     if(collection_remove_dialog_){if(click)for(int row=0;row<2;++row)if(inside({470+row*505.f,675+(1-std::clamp(collection_remove_open_.value,0.f,1.f))*18,475,78},p.x,p.y)){collection_remove_focus_=row;i.pressed|=action_bit(Action::confirm);}return false;}
     if(collection_removal_active())return false;
-    if(language_choice_){if(point)for(int row=0;row<5;++row)if(inside({135,416+row*88.f,720,76},p.x,p.y)){language_focus_=row;if(click)i.pressed|=action_bit(Action::confirm);}return false;}
+    if(language_choice_){if(point)for(int row=0;row<i18n::language_count;++row)if(inside({135,416+row*88.f,720,76},p.x,p.y)){language_focus_=row;if(click)i.pressed|=action_bit(Action::confirm);}return false;}
     if(collection_pending_&&!onboarding_)return false;
     if(onboarding_){
         if(theme_choice_&&!theme_confirming_&&click)for(int row=0;row<2;++row)if(inside({300+row*710.f,420,610,240},p.x,p.y)){dark_theme_=row==0;i.pressed|=action_bit(Action::confirm);}
@@ -776,7 +776,7 @@ bool Screen::desktop_pointer_target(float x,float y)const{
     for(const auto&a:desktop_scroll_areas_)if(desktop_scroll_enabled(a.target)&&inside({a.track.x-9,a.track.y,a.track.w+18,a.track.h},x,y))return true;
     if(collection_remove_dialog_){const float rise=(1-std::clamp(collection_remove_open_.value,0.f,1.f))*18;return inside({470,675+rise,475,78},x,y)||inside({975,675+rise,475,78},x,y);}
     if(collection_removal_active())return false;
-    if(language_choice_){for(int row=0;row<5;++row)if(inside({135,416+row*88.f,720,76},x,y))return true;return false;}
+    if(language_choice_){for(int row=0;row<i18n::language_count;++row)if(inside({135,416+row*88.f,720,76},x,y))return true;return false;}
     if(collection_pending_&&!onboarding_)return false;
     if(onboarding_){return theme_choice_&&!theme_confirming_&&(inside({300,420,610,240},x,y)||inside({1010,420,610,240},x,y));}
     if(boot_time_<4.8f)return false;

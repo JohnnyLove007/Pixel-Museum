@@ -31,7 +31,6 @@ std::vector<std::string_view> controls(std::string_view text){
     return result;
 }
 }
-bool supported(std::string_view s){return s=="en"||s=="it"||s=="es"||s=="fr"||s=="de";}
 bool load(const std::string&root,std::string_view requested){
     values.clear();music_values.clear();language="en";failure.clear();
     if(!supported(requested)){failure="Unsupported interface language; English is retained.";return false;}

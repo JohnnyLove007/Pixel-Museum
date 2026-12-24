@@ -11,10 +11,11 @@ catalog_hash=hashlib.sha256((root/'content/catalog.json').read_bytes()).hexdiges
 projection=runtime['encoded'](runtime['project'](catalogs[0],catalog_hash))
 assert len(projection)<=16<<20
 (output/'content/catalog.json').write_bytes(projection)
-for language in ('en','it','es','fr','de'):
+for language in ('en','it','es','fr','de','pt'):
     projected={'locale':language,'entries':{}}
-    if language!='en':
-        original=json.loads((root/'content/museum-locales'/f'{language}.json').read_text(encoding='utf8'))
+    source=root/'content/museum-locales'/f'{language}.json'
+    if language!='en' and (language!='pt' or source.is_file()):
+        original=json.loads(source.read_text(encoding='utf8'))
         projected,audit=localized['project'](original,catalogs,language)
         assert not audit['stale'] and not audit['not_in_package']
     data=runtime['encoded'](projected)

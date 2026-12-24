@@ -46,7 +46,7 @@ for name in ("assets", "models", "music", "licenses"):
 locales=target/"content/locales"
 if locales.is_symlink():locales.unlink()
 locales.mkdir(exist_ok=True)
-for language in ("en","it","es","fr","de"):
+for language in ("en","it","es","fr","de","pt"):
     (locales/(language+".json")).write_text(json.dumps({"locale":language,"entries":{}})+"\n",encoding="utf-8")
 link(ROOT / "content/ui-locales", target / "content/ui-locales")
 link(ROOT / "content/culture-memories.json", target / "content/culture-memories.json")

@@ -19,7 +19,7 @@ inline bool ScreenInspection::verify_ui_locales(Screen&s,unsigned fb,int width,i
     int portal=-1,pocket=-1,dash=-1;
     for(size_t n=0;n<study_catalog().size();++n){const auto&id=study_catalog()[n].id;if(id=="portals")portal=int(n);if(id=="pocket-budget")pocket=int(n);if(id=="dash")dash=int(n);}
     if(!require(portal>=0&&pocket>=0&&dash>=0,"studies present"))return false;
-    for(const char*lang:{"it","es","fr","de"}){
+    for(const char*lang:{"it","es","fr","de","pt"}){
         if(!require(i18n::load(".",lang),"current source dictionary loads"))return false;s.language_=lang;
         s.experience_active_=false;s.experience_open_.snap(0);s.experience_pause_open_.snap(0);s.detail_=false;s.story_open_.snap(0);
         s.open_year_guide();s.guide_experiences_=true;s.year_panel_.snap(1);s.guide_mode_.snap(1);

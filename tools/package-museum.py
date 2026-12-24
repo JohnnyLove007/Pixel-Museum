@@ -82,7 +82,7 @@ shutil.copy2(root / "content/culture-memories.json", folder / "content/culture-m
 # Ship reviewed translations only while they still match the exact English
 # article. Older Playhub overlays are not interchangeable with museum stories.
 locale_projection = runpy.run_path(str(root / "tools/project-reviewed-locales.py"))
-for language in ("en","it","es","fr","de"):
+for language in ("en","it","es","fr","de","pt"):
     localized = {"locale": language, "entries": {}}
     source_locale = root / "content/museum-locales" / (language + ".json")
     if language != "en" and source_locale.is_file():

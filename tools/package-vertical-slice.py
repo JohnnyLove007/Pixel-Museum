@@ -99,7 +99,7 @@ if history["entries"]:
 # Legacy story overlays are intentionally excluded. Newly reviewed overlays are
 # source-bound per owner so an edited article never receives an older translation.
 locale_projection=runpy.run_path(str(ROOT/"tools/project-reviewed-locales.py"))
-for language in ("en","it","es","fr","de"):
+for language in ("en","it","es","fr","de","pt"):
     localized={"locale":language,"entries":{}}
     source_locale=ROOT/"content/museum-locales"/(language+".json")
     if args.include_reviewed_locales and language!="en" and source_locale.is_file():

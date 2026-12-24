@@ -20,7 +20,7 @@ struct Snapshot {
 fn allowed(path: &str) -> bool {
     if safe_relative_path(path).is_err() { return false; }
     if ["content/catalog.json", "content/human-history.json", "content/culture-memories.json", "content/credits.json", "content/collection-image-supplements.json"].contains(&path) { return true; }
-    for language in ["en", "it", "es", "fr", "de"] {
+    for language in ["en", "it", "es", "fr", "de", "pt"] {
         for group in ["locales", "ui-locales"] {
             if path == format!("content/{group}/{language}.json") { return true; }
         }

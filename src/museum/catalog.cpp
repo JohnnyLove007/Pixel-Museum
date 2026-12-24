@@ -194,7 +194,7 @@ bool Catalog::set_locale(const std::string& root,const std::string& locale){
         }
     }
     locale_="en";locale_error_.clear();
-    if(locale!="en"&&locale!="it"&&locale!="es"&&locale!="fr"&&locale!="de"){
+    if(!i18n::supported(locale)){
         locale_error_="This collection language is not supported.";return false;
     }
     std::string bytes;

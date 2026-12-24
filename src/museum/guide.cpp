@@ -306,12 +306,11 @@ void Screen::draw_onboarding(){
         // Already in the focused language: do not resolve it again through
         // the saved language (which would translate the English preview).
         welcome_.text(*fonts_.display.font,fonts_.display.texture,i18n::language_choice_heading(language_focus_),96,338,68,ink);
-        const char*names[]={"English","Italiano","Espa\u00f1ol","Fran\u00e7ais","Deutsch"};
-        const float cursor=std::clamp(language_selection_.value,0.f,4.f);
+        const float cursor=std::clamp(language_selection_.value,0.f,float(i18n::language_count-1));
         welcome_.line(100,442+cursor*88,130,442+cursor*88,3,tone_);
-        for(int n=0;n<5;++n){const float y=458+float(n)*88;
+        for(int n=0;n<i18n::language_count;++n){const float y=458+float(n)*88;
             const float focus=std::clamp(1.f-std::abs(float(n)-cursor),0.f,1.f);
-            ui::text(welcome_,fonts_.semibold,names[n],160+10*focus,y,32+9*focus,ink.with_alpha(.48f+.52f*focus));
+            ui::text(welcome_,fonts_.semibold,i18n::language_names[n],160+10*focus,y,32+9*focus,ink.with_alpha(.48f+.52f*focus));
         }
         welcome_.pop_opacity();return;
     }

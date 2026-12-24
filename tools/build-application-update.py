@@ -45,7 +45,7 @@ def build(args):
             with z.open(item) as stream: digest = hashlib.file_digest(stream, "sha256").hexdigest()
             if digest != row.get("sha256"): raise ValueError(f"Inventory checksum mismatch: {row['path']}")
     notes = json.loads(Path(args.notes).read_text(encoding="utf8")) if args.notes else {}
-    if not isinstance(notes, dict) or any(key not in ("en", "it", "es", "fr", "de") or not isinstance(value, str) or len(value.encode()) > 4096 for key, value in notes.items()):
+    if not isinstance(notes, dict) or any(key not in ("en", "it", "es", "fr", "de", "pt") or not isinstance(value, str) or len(value.encode()) > 4096 for key, value in notes.items()):
         raise ValueError("Notes must contain short EN/IT/ES/FR/DE strings")
     feed = {"schema_version": 1, "application_id": "pixel-museum", "platforms": {"windows-x64": {"version": version, "available": True, "url": args.url, "sha256": sha(archive), "bytes": archive.stat().st_size, "unpacked_bytes": expanded, "notes": notes}}}
     output = Path(args.output).resolve(); output.parent.mkdir(parents=True, exist_ok=True)

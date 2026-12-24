@@ -73,7 +73,7 @@ bool parse(const Json& j,Release& r,bool local){
     const auto& p=j["platforms"]["windows-x64"];
     if(!p.is_object()||!p.contains("version")||!p["version"].is_string()||!p.contains("available")||!p["available"].is_boolean())return false;
     r.version=p["version"].get<std::string>();r.available=p["available"].get<bool>();if(!version(r.version).valid)return false;
-    if(p.contains("notes")){if(!p["notes"].is_object())return false;for(const char* lang:{"en","it","es","fr","de"})if(p["notes"].contains(lang)){if(!p["notes"][lang].is_string())return false;auto s=p["notes"][lang].get<std::string>();if(s.size()>4096)return false;r.notes[lang]=std::move(s);}}
+    if(p.contains("notes")){if(!p["notes"].is_object())return false;for(const char* lang:{"en","it","es","fr","de","pt"})if(p["notes"].contains(lang)){if(!p["notes"][lang].is_string())return false;auto s=p["notes"][lang].get<std::string>();if(s.size()>4096)return false;r.notes[lang]=std::move(s);}}
     if(!r.available)return true;
     for(const char* name:{"url","sha256"})if(!p.contains(name)||!p[name].is_string())return false;
     for(const char* name:{"bytes","unpacked_bytes"})if(!p.contains(name)||!p[name].is_number_unsigned())return false;
@@ -146,7 +146,7 @@ bool ApplicationUpdater::begin_restart(const std::string& language){
     const auto pid=GetCurrentProcessId();FILETIME creation{},exit{},kernel{},user{};if(!GetProcessTimes(GetCurrentProcess(),&creation,&exit,&kernel,&user)){p.fail("The application could not start its updater. Please try again.");return false;}
     const auto stem=std::to_string(pid)+"-"+std::to_string(GetTickCount64());const auto runner=p.storage+"/runner/updater-"+stem+".exe";const auto job=p.storage+"/runner/update-"+stem+".json";
     if(!CopyFileW(wide(helper).c_str(),wide(runner).c_str(),TRUE)){p.fail("The application could not start its updater. Please try again.");return false;}
-    const std::string lang=(language=="en"||language=="it"||language=="es"||language=="fr"||language=="de")?language:"en";
+    const std::string lang=(language=="en"||language=="it"||language=="es"||language=="fr"||language=="de"||language=="pt")?language:"en";
     Json descriptor={{"schema_version",1},{"application_id","pixel-museum"},{"platform","windows-x64"},{"version",p.release.version},{"application_root",p.root},{"archive",p.archive()},{"archive_sha256",p.release.sha},{"archive_bytes",p.release.bytes},{"unpacked_bytes",p.release.expanded},{"parent_pid",pid},{"parent_creation_time",(std::uint64_t(creation.dwHighDateTime)<<32)|creation.dwLowDateTime},{"language",lang},{"result_path",p.storage+"/result.json"},{"restart",true}};
     if(!hui::save::write_atomic(job,descriptor.dump(2)).empty()){DeleteFileW(wide(runner).c_str());p.fail("The application could not start its updater. Please try again.");return false;}
     const auto wrunner=wide(runner),wroot=wide(p.root);std::wstring command=L"\""+wrunner+L"\" --apply-update \""+wide(job)+L"\"";STARTUPINFOW startup{};startup.cb=sizeof(startup);startup.dwFlags=STARTF_USESHOWWINDOW;startup.wShowWindow=SW_HIDE;PROCESS_INFORMATION child{};

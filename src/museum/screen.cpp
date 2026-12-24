@@ -32,8 +32,7 @@ bool matches(const Entry&e,int f){if(f==0)return true;if(f==1)return e.kind=="co
 Screen::~Screen(){shutdown();}
 void Screen::apply_language(){
     story_credits_.clear();story_text_.clear();
-    static constexpr const char*locales[]={"en","it","es","fr","de"};
-    language_focus_=0;for(int n=0;n<5;++n)if(language_==locales[n])language_focus_=n;
+    language_focus_=0;for(int n=0;n<i18n::language_count;++n)if(language_==i18n::language_codes[n])language_focus_=n;
     i18n::load(root_,language_);ui::text_resolver=&i18n::tr;ui::install_inline_controls();
     if(trophies_)trophies_->setDefinitions(make_trophy_definitions());
     video_.caption_language(language_);
@@ -626,7 +625,7 @@ void Screen::handle(const InputFrame&raw,ui::Feedback&f){
             if(setting_==preference_count-1){quit_=true;f.play(audio::Cue::back);return;}
             selected_setting=desktop_preference_setting(setting_);
 #endif
-            if(selected_setting==0){language_focus_=(language_focus_+(i.nav==Direction::left?4:1))%5;static constexpr const char*locales[]={"en","it","es","fr","de"};language_=locales[language_focus_];apply_language();}
+            if(selected_setting==0){language_focus_=(language_focus_+(i.nav==Direction::left?i18n::language_count-1:1))%i18n::language_count;language_=i18n::language_codes[language_focus_];apply_language();}
             if(selected_setting==1){dark_theme_=!dark_theme_;theme_chosen_=true;}
             if(selected_setting==2){volumes_open_=true;volume_focus_=0;f.play(audio::Cue::select);return;}
             if(selected_setting==3)connection_panel_=true;
@@ -1103,7 +1102,7 @@ void Screen::draw_preferences(){
         return;
     }
     const auto& names=preference_labels;
-    const char* language_name=language_=="it"?"Italiano":language_=="es"?"Espa\u00f1ol":language_=="fr"?"Fran\u00e7ais":language_=="de"?"Deutsch":"English";
+    const char* language_name=i18n::language_names[language_focus_];
     int row_count=int(names.size());
 #if defined(MUSEUM_DESKTOP)
     row_count=desktop_preference_count();

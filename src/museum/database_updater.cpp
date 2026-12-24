@@ -71,7 +71,7 @@ bool allowed_path(const std::string& s) {
         at=end==std::string::npos?s.size():end+1;
     }
     if(s=="content/catalog.json"||s=="content/human-history.json"||s=="content/culture-memories.json"||s=="content/credits.json"||s=="content/collection-image-supplements.json")return true;
-    for(const char* lang:{"en","it","es","fr","de"})for(const char* group:{"locales","ui-locales"})if(s==std::string("content/")+group+"/"+lang+".json")return true;
+    for(const char* lang:{"en","it","es","fr","de","pt"})for(const char* group:{"locales","ui-locales"})if(s==std::string("content/")+group+"/"+lang+".json")return true;
     const auto dot=s.find_last_of('.');const auto ext=dot==std::string::npos?std::string():s.substr(dot);
     if(s.rfind("assets/image-supplements/",0)==0)return ext==".png"||ext==".jpg"||ext==".jpeg"||ext==".webp";
     return s.rfind("assets/culture-audio/",0)==0&&ext==".wav";
@@ -87,7 +87,7 @@ bool parse_manifest(const Json& j,Manifest& m,bool local) {
     if(!m.revision||m.version.empty()||m.version.size()>80)return false;
     if(j.contains("notes")){
         if(!j["notes"].is_object())return false;
-        for(const char* lang:{"en","it","es","fr","de"})if(j["notes"].contains(lang)){
+        for(const char* lang:{"en","it","es","fr","de","pt"})if(j["notes"].contains(lang)){
             if(!j["notes"][lang].is_string())return false;
             auto text=j["notes"][lang].get<std::string>();if(text.size()>4096)return false;m.notes[lang]=std::move(text);
         }
