@@ -650,6 +650,76 @@
         "mode": "Brazilian Portuguese translation from current English source"
       },
       "subtitle": "Uma nova máquina construída sobre o Mega Drive"
+    },
+    "hardware-nes-zapper": {
+      "title": "NES Zapper",
+      "subtitle": "Mirando na televisão",
+      "summary": "A NES Zapper da Nintendo levou os jogos de pistola de luz às casas norte-americanas com o lançamento do console em 1985. Mais conhecida por Duck Hunt, a pistola detectava a luz emitida por uma televisão de tubo (CRT) para registrar a mira do jogador.",
+      "body": [
+        "A NES Zapper é a pistola de luz da Nintendo para o NES, lançada na América do Norte em 1985. Ela permitia mirar diretamente na televisão, e Duck Hunt se tornou seu jogo mais conhecido. O modelo ocidental original tinha uma carcaça cinza futurista, com um design diferente da pistola anterior criada para o Famicom japonês.",
+        "Um sensor dentro da Zapper detecta a luz da televisão. Quando o jogador aperta o gatilho, os jogos compatíveis alteram brevemente a imagem na tela para determinar se o disparo atingiu o alvo. Esse método depende do funcionamento de uma televisão de tubo (CRT), motivo pelo qual o acessório original não pode ser usado diretamente com uma tela plana moderna.",
+        "Em Hogan’s Alley, alvos de papelão se viram na direção do jogador. Alguns representam criminosos armados; outros mostram pessoas que devem ser poupadas. A Zapper transforma o estande de tiro em um rápido teste de reconhecimento, com apenas um instante para decidir onde mirar.",
+        "Wild Gunman dá um ritmo diferente ao mesmo acessório. Um pistoleiro fica de frente para o jogador, que deve atirar após o sinal para sacar. O sucesso depende de reagir no momento certo, em vez de manter um alvo em movimento sob a mira."
+      ],
+      "story_headings": [
+        "Duck Hunt na sala de estar",
+        "Detectando a luz de uma tela CRT",
+        "Escolhendo o alvo certo",
+        "Esperando o sinal para sacar"
+      ],
+      "provenance": {
+        "source_fields_sha256": "27132bc7db6a7092734cf57923e28724da9337f58a1b1bb301a50a7a75c2d573",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "hardware-power-glove": {
+      "title": "Power Glove",
+      "subtitle": "Um controle usado na mão",
+      "summary": "A Power Glove levou os controles vestíveis ao NES em 1989. O dispositivo da Mattel transformava os movimentos da mão e a flexão dos dedos em comandos, oferecendo uma prévia impressionante de um futuro que sua precisão limitada conseguia concretizar apenas em parte.",
+      "body": [
+        "A Mattel lançou a Power Glove para o NES em 1989. Sensores nos dedos, rastreamento da mão e um teclado no pulso formavam um controle que o jogador vestia. Mover a mão ou dobrar os dedos podia enviar comandos ao jogo, atribuindo aos gestos físicos uma função normalmente desempenhada por botões e pelo direcional.",
+        "A Power Glove era um dispositivo mais simples, voltado ao consumidor, do que a DataGlove profissional que a inspirou. Sua aparência futurista e sua publicidade sugeriam uma forma mais natural de jogar, mas a precisão limitada e a operação pouco prática restringiam essa ambição. Ela continua sendo uma das primeiras tentativas memoráveis de incorporar tecnologia vestível aos controles de videogames.",
+        "A luva funcionava com receptores posicionados ao redor da televisão. Sinais ultrassônicos ajudavam o sistema a localizar a mão, enquanto sensores na luva registravam a flexão dos dedos. Configurar o equipamento fazia parte do uso do controle, antes mesmo de começar a jogar.",
+        "Super Glove Ball, da Rare, foi desenvolvido especificamente para o acessório. Uma luva na tela mantém uma bola de energia quicando por uma sala, quebrando os blocos das paredes. A mão do jogador tem uma representação visível, dando ao controle incomum uma tarefa criada especialmente para ele."
+      ],
+      "story_headings": [
+        "Movendo a mão para controlar um jogo",
+        "Uma luva acessível com limitações práticas",
+        "A televisão também precisa de sensores",
+        "Uma mão dentro do jogo"
+      ],
+      "provenance": {
+        "source_fields_sha256": "77349e7038e38ee0439bfd121407600893ddc1620eb8a663381a2a73f051fb2d",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "hardware-dance-mat": {
+      "title": "Tapete de dança de Dance Dance Revolution",
+      "provenance": {
+        "source_fields_sha256": "5596d55770988e005cafe54d426d6f166baf0061c5b8f85ccc227288a7c451bd",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "hardware-eyetoy": {
+      "title": "Câmera EyeToy",
+      "provenance": {
+        "source_fields_sha256": "2451e008935df52ec35c02cc2ddcdeec97e38053208aa64d21dfb8f32f3f07ed",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "hardware-singstar-microphones": {
+      "title": "Microfones do SingStar",
+      "provenance": {
+        "source_fields_sha256": "3baaff05fce58149dccc6036e7004e9ff578c32c110bb3796f41b518ec50a2ea",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "hardware-guitar-hero-controller": {
+      "title": "Controle de guitarra do Guitar Hero",
+      "provenance": {
+        "source_fields_sha256": "a34c0de18c2fa5e9938adf9340673ffc461873116e07622324da6f6922718dc7",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
     }
   }
 }
