@@ -1,0 +1,128 @@
+name: Complete experimental PT-BR catalog
+on:
+  push:
+    branches: [ci/pt-br-catalog-full]
+    paths: ['.github/workflows/pt-br-catalog-full.yml', 'tools/pt-br-full-catalog.py']
+permissions:
+  contents: read
+concurrency:
+  group: pt-br-catalog-full
+  cancel-in-progress: true
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out text source only
+        uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source-data.json
+            /content/catalog.json.gz
+            /content/human-history.json
+            /content/museum-locales/pt.json
+            /tools/project-reviewed-locales.py
+            /tools/pt-br-full-catalog.py
+          persist-credentials: false
+      - name: Extract all source-bound records
+        run: python3 tools/pt-br-full-catalog.py prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptbr-input
+          path: input/
+          compression-level: 6
+          retention-days: 7
+          if-no-files-found: error
+      - name: Install pinned CPU translator
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          .venv/bin/pip install --disable-pip-version-check ctranslate2==4.6.0 transformers==4.52.4 sentencepiece==0.2.0 sacremoses==0.1.1
+      - name: Download and convert pinned Brazilian Portuguese model
+        env:
+          HF_HUB_DISABLE_XET: '1'
+        run: .venv/bin/python tools/pt-br-full-catalog.py model
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptbr-model
+          path: model/
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+  translate:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptbr-input
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptbr-model
+          path: model
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check ctranslate2==4.6.0 transformers==4.52.4 sentencepiece==0.2.0 sacremoses==0.1.1
+      - name: Translate full articles and summaries
+        run: .venv/bin/python input/translate.py translate --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptbr-part-${{ matrix.shard }}
+          path: parts/
+          retention-days: 7
+          if-no-files-found: error
+  assemble:
+    needs: translate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptbr-input
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ptbr-part-*
+          merge-multiple: true
+          path: parts
+      - name: Validate completeness and package PS5 text-only overlay
+        run: python3 input/translate.py finalize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pixel-Museum-PT-BR-complete-catalog-test
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Publish experimental catalog and direct download on isolated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir publish
+          git -C publish init
+          git -C publish remote add origin https://github.com/JohnnyLove007/Pixel-Museum.git
+          git -C publish config remote.origin.promisor true
+          git -C publish config remote.origin.partialclonefilter blob:none
+          git -C publish -c protocol.version=2 fetch --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git -C publish sparse-checkout init --no-cone
+          git -C publish sparse-checkout set --no-cone '/content/museum-locales/pt.json' '/test-builds/pt-br-catalog/'
+          git -C publish checkout --detach FETCH_HEAD
+          mkdir -p publish/test-builds/pt-br-catalog
+          cp output/pt-source.json publish/content/museum-locales/pt.json
+          cp output/pt.json output/translation-validation.json output/Pixel_Museum_PT_BR_Catalogo_Completo.zip publish/test-builds/pt-br-catalog/
+          git -C publish add content/museum-locales/pt.json test-builds/pt-br-catalog/
+          git -C publish -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish complete experimental PT-BR catalog for review'
+          gh auth setup-git
+          git -C publish push origin HEAD:refs/heads/ci/pt-br-catalog-full
