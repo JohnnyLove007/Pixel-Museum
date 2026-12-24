@@ -1,0 +1,137 @@
+name: PS5 PT-BR test build
+
+on:
+  push:
+    branches:
+      - ci/pt-br-ps5-build
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ps5-pt-br-test-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BUILD_JOBS: '4'
+      USE_CCACHE: '0'
+      PS5_CLANG: clang-18
+    steps:
+      - name: Check out required source and metadata only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init
+          git remote add origin https://github.com/JohnnyLove007/Pixel-Museum.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone --stdin <<'PATTERNS'
+          /Makefile
+          /LICENSE
+          /THIRD_PARTY_NOTICES.md
+          /source-data.json
+          /src/
+          /tools/
+          /tooling/
+          /third_party/
+          /tests/localization/
+          /sce_sys/param.json
+          /sce_sys/icon0.png
+          /content/catalog.json.gz
+          /content/credits.json.gz
+          /content/human-history.json
+          /content/culture-memories.json
+          /content/ui-locales/en.json
+          /content/ui-locales/pt.json
+          /assets/trophies/sources-credits.json
+          PATTERNS
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -d music
+          test ! -d assets/audio
+          test ! -f sce_sys/snd0.at9
+
+      - name: Install the host toolchain
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends             build-essential clang-18 llvm-18 lld-18 libclang-rt-18-dev             ninja-build pkg-config python3 wget curl unzip ca-certificates
+          echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+
+      - name: Restore checksum-verified text datasets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import gzip
+          import hashlib
+          import json
+          from pathlib import Path
+
+          required = {"content/catalog.json", "content/credits.json"}
+          rows = json.loads(Path("source-data.json").read_text())["compressed_files"]
+          restored = set()
+          for row in rows:
+              target = Path(row["path"])
+              if target.as_posix() not in required:
+                  continue
+              data = gzip.decompress(Path(row["archive"]).read_bytes())
+              assert len(data) == row["bytes"], target
+              assert hashlib.sha256(data).hexdigest() == row["sha256"], target
+              target.write_bytes(data)
+              restored.add(target.as_posix())
+          assert restored == required
+          PY
+          python3 tests/localization/verify-pt-ui.py
+
+      - name: Compile and link the PS5 executable
+        shell: bash
+        run: |
+          make deps
+          MUSEUM_COMPILE_ONLY=1 make app
+          test -s build/eboot.elf
+          test -x build/host/ps5-native-tool
+
+      - name: Create a code-only test overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-overlay/PPSA70421/content/ui-locales test-overlay/PPSA70421/content/locales
+          build/host/ps5-native-tool self --sign --in build/eboot.elf --out test-overlay/PPSA70421/eboot.bin --magic 0x1D3D154F
+          build/host/ps5-native-tool self --inspect --file test-overlay/PPSA70421/eboot.bin
+          cp content/ui-locales/pt.json test-overlay/PPSA70421/content/ui-locales/pt.json
+          printf '{"locale":"pt","entries":{}}\n' > test-overlay/PPSA70421/content/locales/pt.json
+          printf 'PT-BR test %.12s\n' "$GITHUB_SHA" > test-overlay/PPSA70421/build-label.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, os
+          param = json.loads(Path("sce_sys/param.json").read_text())
+          assert param["titleId"] == "PPSA70421"
+          version = param["contentVersion"]
+          Path("test-overlay/README.txt").write_text(
+              "EXPERIMENTAL PS5 PT-BR OVERLAY - NOT A STANDALONE INSTALLATION\n"
+              "Source commit: " + os.environ["GITHUB_SHA"] + "\n"
+              "Expected base contentVersion: " + version + "\n"
+              "Close Pixel Museum. Verify the installed sce_sys/param.json version matches.\n"
+              "Back up the existing /data/homebrew/PPSA70421 folder before replacing any files.\n"
+              "Copy ONLY the supplied PPSA70421 files over the existing matching installation.\n"
+              "Do not delete or replace the collection, assets, or other original app files.\n"
+              "This overlay contains no music or other packaged media.\n"
+              "Select Portuguese (Brazil) in Options and test. Missing historical text falls back to English.\n"
+              "Restore the original files if launch or localization fails.\n",
+              encoding="utf-8")
+          PY
+          (cd test-overlay && find PPSA70421 -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+
+      - name: Upload test overlay
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pixel-Museum-PT-BR-PS5-test-overlay
+          path: test-overlay/
+          if-no-files-found: error
+          retention-days: 14
