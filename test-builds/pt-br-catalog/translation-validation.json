@@ -1,0 +1,50 @@
+{
+  "owners": 2922,
+  "translated_records": 2922,
+  "fields_nonempty": {
+    "title": 2922,
+    "subtitle": 1515,
+    "summary": 2922,
+    "body": 11462,
+    "story_headings": 11443
+  },
+  "unchanged_long_prose": [],
+  "unusual_length_ratio": [
+    [
+      "wikipedia-33564393",
+      "body",
+      0,
+      0.35
+    ],
+    [
+      "wikipedia-3636139",
+      "body",
+      0,
+      0.3
+    ],
+    [
+      "wikipedia-64348639",
+      "body",
+      2,
+      0.41
+    ]
+  ],
+  "samples": {
+    "hardware-nes-zapper": {
+      "title": "NES Zapper",
+      "summary": "A NES Zapper da Nintendo levou os jogos de pistola de luz às casas norte-americanas com o lançamento do console em 1985. Mais conhecida por Duck Hunt, a pistola detectava a luz emitida por uma televisão de tubo (CRT) para registrar a mira do jogador."
+    },
+    "mega-drive": {
+      "title": "Mega Drive / Genesis",
+      "summary": "O Mega Drive / Genesis é o sucessor de 16 bits do Master System, da Sega. Seus nomes regionais, biblioteca de cartuchos e diferentes pacotes acompanharam uma expansão que também trouxe serviços de rede, jogos em CD e acessórios adicionais."
+    },
+    "hardware-power-glove": {
+      "title": "Power Glove",
+      "summary": "A Power Glove levou os controles vestíveis ao NES em 1989. O dispositivo da Mattel transformava os movimentos da mão e a flexão dos dedos em comandos, oferecendo uma prévia impressionante de um futuro que sua precisão limitada conseguia concretizar apenas em parte."
+    }
+  },
+  "seed_records": 74,
+  "editorial_review": "pending",
+  "model": "Helsinki-NLP/opus-mt-en-ROMANCE",
+  "revision": "f8f3a28e8b6272d0ccc0290b832f699e154ae431"
+}
