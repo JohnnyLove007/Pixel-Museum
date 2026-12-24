@@ -1,0 +1,99 @@
+name: PT-BR catalog inventory
+on:
+  push:
+    branches: [ci/pt-br-catalog-inventory]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out only text datasets and validators
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init
+          git remote add origin https://github.com/JohnnyLove007/Pixel-Museum.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone --stdin <<'PATTERNS'
+          /source-data.json
+          /content/catalog.json.gz
+          /content/human-history.json
+          /content/locales/en.json
+          /content/locales/pt.json
+          /tools/prepare-pt-legacy-candidates.py
+          /tools/project-reviewed-locales.py
+          PATTERNS
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Measure current catalog and exact-source reuse
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import collections, gzip, hashlib, json, re, runpy
+          from pathlib import Path
+
+          root = Path(".")
+          rows = json.loads((root / "source-data.json").read_text())["compressed_files"]
+          row = next(x for x in rows if x["path"] == "content/catalog.json")
+          data = gzip.decompress((root / row["archive"]).read_bytes())
+          assert len(data) == row["bytes"]
+          assert hashlib.sha256(data).hexdigest() == row["sha256"]
+          (root / row["path"]).write_bytes(data)
+
+          catalogs = [json.loads((root / p).read_text()) for p in ("content/catalog.json", "content/human-history.json")]
+          legacy_en = json.loads((root / "content/locales/en.json").read_text())
+          legacy_pt = json.loads((root / "content/locales/pt.json").read_text())
+          projection = runpy.run_path(str(root / "tools/project-reviewed-locales.py"))
+          candidate_tool = runpy.run_path(str(root / "tools/prepare-pt-legacy-candidates.py"))
+          source_fields, source_hash = projection["source_fields"], projection["source_hash"]
+          result, skipped = candidate_tool["candidates"](legacy_en, legacy_pt, catalogs, source_fields, source_hash)
+          owners = {}
+          by_catalog = []
+          for label, catalog in zip(("game_catalog", "culture_catalog"), catalogs):
+              count, features, words, bytes_ = 0, 0, 0, 0
+              for entry in catalog["entries"]:
+                  count += 1
+                  features += len(entry.get("editorial_features", []))
+                  for owner in [entry, *entry.get("editorial_features", [])]:
+                      fields = source_fields(owner)
+                      strings = [s for v in fields.values() for s in (v if isinstance(v, list) else [v]) if isinstance(s, str) and s.strip()]
+                      nwords = sum(len(re.findall(r"\S+", s)) for s in strings)
+                      nbytes = sum(len(s.encode("utf-8")) for s in strings)
+                      words += nwords
+                      bytes_ += nbytes
+                      owners[owner["id"]] = {"words": nwords, "bytes": nbytes, "kind": owner.get("kind", entry.get("kind","unknown")), "catalog": label}
+              by_catalog.append({"catalog": label, "entries": count, "editorial_features": features, "words": words, "text_bytes": bytes_})
+          reused = set(result["entries"])
+          total_words = sum(v["words"] for v in owners.values())
+          reuse_words = sum(owners[k]["words"] for k in reused)
+          status = {
+              "catalogs": by_catalog,
+              "translation_owners": len(owners),
+              "legacy_pt_entries": len(legacy_pt["entries"]),
+              "legacy_en_entries": len(legacy_en["entries"]),
+              "exact_source_candidates": len(reused),
+              "exact_source_candidate_words": reuse_words,
+              "remaining_source_words_estimate": total_words - reuse_words,
+              "skipped_legacy_records": skipped,
+              "candidate_ids_preview": sorted(reused)[:20],
+              "untranslated_owners_by_kind": dict(collections.Counter(v["kind"] for k,v in owners.items() if k not in reused)),
+          }
+          print(json.dumps(status, indent=2, ensure_ascii=False))
+          Path("inventory").mkdir(exist_ok=True)
+          Path("inventory/pt-catalog-inventory.json").write_text(json.dumps(status, indent=2, ensure_ascii=False)+"\n")
+          Path("inventory/pt-legacy-candidates.json").write_text(json.dumps(result, indent=2, ensure_ascii=False)+"\n")
+          PY
+
+      - name: Save review-only inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: PT-BR-catalog-review-inventory
+          path: inventory/
+          if-no-files-found: error
+          retention-days: 14
