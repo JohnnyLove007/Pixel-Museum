@@ -1,0 +1,655 @@
+{
+  "schema_version": 2,
+  "locale": "pt",
+  "default_locale": "en",
+  "source_language": "en",
+  "entries": {
+    "brown-box": {
+      "title": "Brown Box",
+      "summary": "A Brown Box foi um sistema de demonstração de jogos para televisão desenvolvido na Sanders Associates entre 1967 e 1968. Ele oferecia vários tipos de jogo e integrou o trabalho que levou à criação do Odyssey da Magnavox.",
+      "provenance": {
+        "source_fields_sha256": "d09b3768cc2b1b6322e5d7e4d29a9c9eb62be66738e53c4f6b06424b46c7b175",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Criando jogos para a televisão de casa"
+    },
+    "odyssey": {
+      "title": "Magnavox Odyssey",
+      "summary": "O Magnavox Odyssey combinava formas eletrônicas em movimento com materiais que os jogadores organizavam ao redor da televisão. Películas transparentes, cartões e acessórios físicos forneciam boa parte dos cenários e das regras dos jogos.",
+      "provenance": {
+        "source_fields_sha256": "2744daad12bbb14ff1781aa41c467ecea2abc19a78f31326d33f45c692965537",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Um console com cartões, películas e peças físicas"
+    },
+    "feature-odyssey-overlays": {
+      "title": "As peças impressas dos jogos do Odyssey",
+      "summary": "Os manuais do Odyssey explicam como as películas transparentes, os cartões e outras peças impressas funcionavam com o console. Preparar a televisão, anunciar instruções em voz alta e manter os acessórios organizados faziam parte da utilização do sistema.",
+      "provenance": {
+        "source_fields_sha256": "b37a368f2b0a59addcb00a8767eddad40b36f8eb79d809a058d5c72ce19c624c",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "atari-vcs": {
+      "title": "Atari Video Computer System",
+      "summary": "O Video Computer System da Atari chegou em 1977 com jogos em cartuchos intercambiáveis. Mais tarde conhecido como Atari 2600, reuniu conversões de arcades, aventuras originais e experimentos dentro de limites rigorosos de hardware.",
+      "provenance": {
+        "source_fields_sha256": "7d61bf3068eb2db5586463482330bbe942779d403cdc68ed03ba632812e95c0a",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Novos jogos para o mesmo console"
+    },
+    "feature-programmable-living-room": {
+      "title": "Aprendendo os controles do console em casa",
+      "summary": "O VCS da Atari e o console da Fairchild vinham com manuais que orientavam as famílias sobre conexões, ajustes e controles. As instruções mostram que os jogos intercambiáveis exigiam aprender o que os interruptores conhecidos e os movimentos das mãos faziam em cada programa.",
+      "provenance": {
+        "source_fields_sha256": "a1ff075dd1103372a66cabbb5b844bc71476595aa31e309dbce140189c01d274",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "intellivision": {
+      "title": "Intellivision",
+      "summary": "O Intellivision da Mattel levou jogos de esportes e estratégia à sala de estar com um controle distinto, composto por disco direcional e teclado numérico. Seus campos de jogo detalhados dependiam do uso cuidadoso, pelos programadores, de um hardware capaz de exibir apenas oito objetos em movimento simultaneamente.",
+      "provenance": {
+        "source_fields_sha256": "5a0322c10f778f92b056e36b1c4bfdf12db9c78e539ee55bd23e0e6b11324c50",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Jogos de esportes e um controle com dezesseis direções"
+    },
+    "famicom": {
+      "title": "Famicom / NES",
+      "summary": "Em 1983, o Famicom da Nintendo levou jogos conhecidos dos arcades às casas japonesas. Sua reformulação para o exterior, como NES, combinou uma biblioteca crescente de cartuchos com novos acordos de venda e um esquema de controle empregado em jogos muito diferentes.",
+      "provenance": {
+        "source_fields_sha256": "05b09df74cefd3966e8db80d9929dc32aa7a0616c9673c017e7d5ba162bc6242",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "O console de cartuchos da Nintendo, redesenhado para mercados internacionais"
+    },
+    "feature-nintendo-license-network": {
+      "title": "Autorização para publicar e vender",
+      "summary": "O sistema de licenciamento do NES vinculava o acesso ao console à fabricação de cartuchos e às condições de publicação. Processos distintos sobre preços no varejo mostram como os acordos da Nintendo influenciavam tanto o fornecimento dos jogos quanto sua distribuição nas lojas.",
+      "provenance": {
+        "source_fields_sha256": "d9287a6846dc07aa2286d0e6585c91eeda295d1ac6d545c5af6a69b671587e19",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "workbook-08-12-famicom-wars": {
+      "title": "Famicom Wars",
+      "summary": "Famicom Wars coloca exércitos adversários em um mapa quadriculado no qual a conquista de cidades sustenta o próximo avanço. Os jogadores dividem cada turno entre manter posições, proteger tropas e produzir reforços, com batalhas animadas que tornam visíveis as consequências.",
+      "provenance": {
+        "source_fields_sha256": "046c9779f9f64a9fe1ec448dc15dd74ed7593a7b72fcaa7fd1757de6eb287c33",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Estratégia em um território dividido em quadrículas",
+      "story_headings": [
+        "Território, recursos e o próximo turno",
+        "A Red Star joga primeiro",
+        "Fábricas produzem unidades, cidades as sustentam",
+        "Críticos celebram batalhas que podem ver"
+      ],
+      "body": [
+        "A Nintendo lançou Famicom Wars no Japão em 12 de agosto de 1988. Suas batalhas por turnos colocam infantaria, tanques e outras unidades em um mapa quadriculado que contém cidades, portos e aeroportos. Conquistar territórios aumenta os recursos de produção e sustenta as tropas já presentes no campo de batalha. A cada turno, os jogadores precisam equilibrar o avanço, a proteção das unidades e a preparação de reforços.",
+        "Os jogadores comandam a Red Star ou a Blue Moon em um conflito por turnos entre as duas nações. Antes da partida, escolhem o campo de batalha e decidem qual lado, se houver algum, será controlado por uma pessoa. A Red Star joga primeiro.",
+        "Cada turno fornece recursos financeiros para adquirir unidades em fábricas, portos marítimos e aeroportos sob controle do jogador. Conquistar cidades próximas ao quartel-general aumenta a renda. As forças incluem dez unidades terrestres, entre elas dois tipos de infantaria, quatro unidades aéreas e duas navais. Suas funções variam: algumas oferecem maior poder de fogo, enquanto outras prestam apoio aos aliados. Somente a infantaria pode conquistar cidades, que então permitem reparar ou reabastecer unidades danificadas. Quinze mapas estão disponíveis desde o início, com dois mapas finais secretos determinados pela nação escolhida ao enfrentar o computador.",
+        "Os quatro críticos da Famicom Tsūshin elogiaram Famicom Wars no lançamento. Consideraram que ele se destacava entre os jogos de simulação que achavam enfadonhos ou difíceis de compreender quando as informações eram apresentadas como dados numéricos. Dois destacaram os gráficos e a animação; um considerou as cenas de batalha realistas e sentiu que elas envolviam o jogador na ação. O All Soft Catalog de 1989 da revista incluiu Famicom Wars entre os melhores jogos de todos os tempos e lhe concedeu os prêmios de Melhor Simulação e Melhor Comercial."
+      ]
+    },
+    "workbook-10-23-super-mario-bros-3": {
+      "title": "Super Mario Bros. 3",
+      "summary": "Super Mario Bros. 3 conecta suas fases de plataforma por meio de mapas de mundos, caminhos alternativos e um inventário. O voo e outras transformações mudam a forma como Mario atravessa cada fase, enquanto descobertas podem transformar a jornada em partidas futuras.",
+      "provenance": {
+        "source_fields_sha256": "97604b92c15538dd92be2141d5d5ef2a497684fef2007894564f665dabe4a885",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Mapas, transformações e rotas para recordar",
+      "story_headings": [
+        "Uma rota por oito reinos",
+        "Planejando no mapa do mundo",
+        "Pegando impulso antes de levantar voo",
+        "O que cada transformação muda",
+        "A personalidade de cada mundo",
+        "Guardando itens úteis na reserva",
+        "Segredos que mudam a próxima jornada"
+      ],
+      "body": [
+        "Super Mario Bros. 3 amplia a série de plataforma da Nintendo com mapas, rotas alternativas, itens armazenados e transformações. Mario Guaxinim pode voar, Mario Sapo se move de maneira diferente debaixo d'água e Mario Tanooki pode virar uma estátua. Fases curtas desenvolvem um tema diferente em cada reino, enquanto o mapa permite que os jogadores decidam como viajar entre elas.",
+        "Casas do Toad, fortalezas e encontros móveis aparecem nos caminhos que conectam as fases. Onde os caminhos se dividem, os jogadores podem escolher o próximo destino; itens mantidos em reserva podem ajudar em uma fase difícil. Cada fase continua sendo um desafio separado, mas a ordem da jornada e os suprimentos levados também importam.",
+        "Toshihiko Nakago recordou que uma versão inicial permitia a Mario Guaxinim voar por tempo demais, possibilitando que os jogadores passassem por cima de grande parte da fase. A equipe vinculou a decolagem a uma etapa de corrida e a um medidor de potência. Alcançar uma rota elevada passou a exigir espaço suficiente no chão para ganhar velocidade, de modo que os jogadores precisavam observar o terreno antes de decidir onde decolar.",
+        "A Superfolha dá a Mario uma cauda e a capacidade de voar. O Traje de Sapo muda o controle debaixo d'água, o Traje Tanooki acrescenta a forma de estátua e o Traje de Martelo oferece um ataque diferente. Uma transformação adequada pode facilitar um trecho difícil ou tornar um segredo acessível. Escolher uma delas significa considerar o que o próximo trecho do terreno exige.",
+        "Os oito reinos dão às fases cenários e obstáculos distintos. A Terra dos Gigantes aumenta o tamanho dos objetos, a Terra da Água coloca a natação em destaque, a Terra do Céu se estende para cima e a Terra Sombria reúne fortalezas e perigos. Seus temas moldam tanto o mapa quanto a movimentação esperada nas fases. Conhecer um reino ajuda os jogadores a se prepararem para o que vem a seguir.",
+        "As recompensas das Casas do Toad e dos minijogos vão para um inventário aberto a partir do mapa. Um traje, uma Superestrela ou uma nuvem podem ser guardados até que uma fase específica os torne úteis. Gastar um item pode resolver um problema imediato, mas guardá-lo preserva uma opção para um obstáculo que ainda está por vir. As decisões sobre suprimentos, portanto, se estendem por várias fases.",
+        "Apitos escondidos, blocos invisíveis, áreas elevadas e rotas opcionais incentivam os jogadores a explorar além do caminho direto. Algumas descobertas permitem pular mundos inteiros. Lembrar desses segredos transforma uma nova partida em oportunidade de escolher um itinerário diferente: a habilidade de saltar e o conhecimento do mapa se desenvolvem juntos."
+      ]
+    },
+    "mega-drive": {
+      "title": "Mega Drive / Genesis",
+      "summary": "O Mega Drive / Genesis é o sucessor de 16 bits do Master System, da Sega. Seus nomes regionais, biblioteca de cartuchos e diferentes pacotes acompanharam uma expansão que também trouxe serviços de rede, jogos em CD e acessórios adicionais.",
+      "provenance": {
+        "source_fields_sha256": "97bf998e23c3b879b0016c4ea28a3d71233d54df544490e5cd55f8caa71d66fa",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "O console de 16 bits da Sega em diferentes regiões",
+      "story_headings": [
+        "Do hardware de arcade para casa",
+        "O plano de Kalinske e o pacote com Sonic",
+        "CDs, polígonos e LaserDisc",
+        "O som da síntese FM",
+        "Seis botões para um tipo diferente de jogo",
+        "Um console, diferentes nomes e lançamentos"
+      ],
+      "body": [
+        "A Sega desenvolveu e comercializou o Mega Drive, chamado Genesis na América do Norte, como seu terceiro console doméstico e sucessor do Master System. O aparelho de 16 bits da quarta geração foi projetado por uma equipe de pesquisa e desenvolvimento supervisionada por Hideki Sato e Masami Ishikawa. Inspirado no hardware de arcade System 16 da Sega, utilizava um Motorola 68000 como processador principal, um Zilog Z80 para o controle de som e hardware de vídeo projetado para lidar com sprites, blocos gráficos e rolagem de tela.\n\nSeus cartuchos ROM ofereciam uma biblioteca de mais de 800 jogos. O Power Base Converter também permitia jogar títulos do Master System, e surgiram diversas versões do console, inclusive modelos de outros fabricantes. A Sega ofereceu suporte ao sistema com dois serviços de rede: Sega Meganet e Sega Channel.",
+        "Em meados de 1990, o presidente da Sega, Hayao Nakayama, nomeou Tom Kalinske para suceder Michael Katz no cargo de CEO da Sega of America. Kalinske tinha pouco conhecimento sobre videogames e reuniu consultores familiarizados com o setor. Seu plano consistia em vender o console por um preço baixo e obter receita com os jogos. Propôs reduzir o preço do hardware, montar uma equipe americana de desenvolvimento para criar jogos destinados àquele mercado, intensificar a publicidade e incluir um novo jogo no pacote: Sonic the Hedgehog substituiria Altered Beast.\n\nO conselho de administração japonês inicialmente se opôs às quatro propostas. Nakayama aprovou todas elas, dizendo a Kalinske que ele havia sido contratado para tomar decisões na Europa e nas Américas e deveria executar seu plano.",
+        "O Sega CD, conhecido como Mega-CD fora da América do Norte, acrescentou jogos em disco compacto e vídeos com imagens em movimento ao console. O 32X fornecia processamento de 32 bits e gráficos poligonais em 3D. A Pioneer ofereceu outra configuração com o LaserActive: seu aparelho de LaserDisc utilizava um módulo de expansão compatível com a Sega para executar jogos Mega-LD, além de cartuchos do Genesis e software do Sega CD. Esses produtos não alcançaram sucesso comercial duradouro, e seus diferentes requisitos de hardware dificultaram a escolha dos compradores diante de uma linha já fragmentada.",
+        "O Mega Drive combinava seis canais de som FM com canais adicionais de tons e ruídos. Os compositores podiam criar linhas de baixo marcantes, melodias agudas e percussão a partir dessa paleta eletrônica. Seu som tornou-se uma característica reconhecível do console, com músicos encontrando diferentes identidades sonoras dentro do mesmo hardware.",
+        "O Fighting Pad 6B da Sega acrescentou os botões X, Y e Z acima dos botões originais A, B e C. Os jogos de luta podiam colocar mais ataques diretamente ao alcance dos dedos. Um botão Mode mantinha a compatibilidade quando necessário, permitindo que o controle ampliado funcionasse com a biblioteca existente.",
+        "O Mega Drive foi lançado no Japão em outubro de 1988. A América do Norte recebeu o Genesis em 1989, e o Mega Drive europeu chegou em 1990. A mesma geração alcançou públicos diferentes em momentos distintos, com mudanças na marca, nos jogos incluídos e na promoção influenciando a forma como cada região o recorda."
+      ]
+    },
+    "joystick-magazine-foundation": {
+      "title": "Joystick",
+      "summary": "A revista Joystick acompanhou os jogadores franceses na transição dos microcomputadores domésticos para o PC e o CD-ROM. Suas volumosas edições mensais reuniam análises, prévias, detonados e um humor característico, enquanto discos incluídos permitiam experimentar alguns dos jogos apresentados nas páginas.",
+      "provenance": {
+        "source_fields_sha256": "5e5482a5d42bc19fb998e08ef567fb1ae283b8bb671483b51e46ced210f379ad",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "story_headings": [
+        "A Joystick começa como revista semanal em novembro de 1988",
+        "A revista mensal Joystick cresce em janeiro de 1990",
+        "O humor se torna parte da identidade da revista",
+        "Um disco de capa leva o leitor da análise à demonstração",
+        "Joypad dá à cobertura de consoles uma publicação própria",
+        "A versão impressa termina em 2012 após mudanças de editora"
+      ],
+      "body": [
+        "Marc Andersen lançou a Joystick Hebdo na França, com a primeira edição datada de 9 de novembro de 1988 e Henri Legoy como editor-chefe. Análises, dicas e personalidades do universo de jogos para computador dividiam espaço na revista semanal, dando aos leitores um encontro frequente com os jogos que chegavam aos microcomputadores domésticos.",
+        "Janeiro de 1990 trouxe uma revista mensal com o nome mais curto de Joystick. O maior número de páginas deu mais espaço a análises, prévias e detonados. Seções identificadas por cores ajudavam os leitores a se orientar em uma edição que cobria vários formatos de computador antes de se concentrar cada vez mais nos jogos de PC.",
+        "Os redatores usavam pseudônimos, desenhos e piadas junto da cobertura. Comentários no rodapé das páginas e personalidades editoriais recorrentes tornaram a revista reconhecível para além de suas notas de avaliação. O tom dava aos leitores a sensação de acompanhar uma equipe específica, além dos jogos que ela cobria.",
+        "A Joystick começou a fornecer um CD-ROM de demonstrações em maio de 1995. Os leitores podiam instalar programas relacionados à cobertura e avaliar movimentação, controles e desempenho em seus próprios computadores. O disco físico tornou-se outra parte da edição, ao lado das páginas de texto e capturas de tela.",
+        "O lançamento da Joypad em outubro de 1991 criou uma revista-irmã dedicada aos consoles. A seção de consoles da Joystick diminuiu gradualmente e desapareceu em 1993. Assim, as duas publicações desenvolveram especializações distintas à medida que o mercado oferecia revistas cada vez mais específicas aos jogadores de computador e de console.",
+        "A Joystick passou por vários grupos editoriais conforme sua equipe e diagramação mudavam. A versão impressa terminou em 2012, após a editora M.E.R.7 entrar em liquidação. A edição 260 encerrou uma série mensal que havia documentado os jogos de PC durante a chegada do CD-ROM, dos gráficos 3D e dos jogos online."
+      ]
+    },
+    "atari-lynx": {
+      "title": "Atari Lynx",
+      "summary": "O Atari Lynx é um console portátil colorido projetado para acomodar diferentes formas de segurá-lo. Controles reversíveis, suporte a jogos na vertical e conexões ComLynx permitiam que o mesmo aparelho atendesse a diferentes jogadores e a partidas compartilhadas.",
+      "provenance": {
+        "source_fields_sha256": "36d075555b87d90dd0a96de8585cf2bbc684b7bd2b769dcbefc34c3418951b0e",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Um portátil colorido com controles reversíveis"
+    },
+    "feature-lynx-portable-engineering": {
+      "title": "Luz e pilhas longe de casa",
+      "summary": "O Lynx original utiliza seis pilhas AA. Seu manual estima cerca de quatro horas de jogo com pilhas alcalinas e também descreve adaptadores para tomadas e automóveis. Planejar uma viagem com o portátil pode, portanto, exigir a escolha da fonte de energia junto dos cartões de jogo que serão levados.",
+      "provenance": {
+        "source_fields_sha256": "3da233df997d5c99970d2884ec12fd5d96f2148eeef0527aed57b8c127a7b945",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "game-boy": {
+      "title": "Game Boy",
+      "summary": "O Game Boy fez dos jogos portáteis um equilíbrio prático entre consumo de energia, tamanho, controles e software. Os cartuchos intercambiáveis da Nintendo acompanhavam seus donos, enquanto Tetris e, mais tarde, Pokémon deram ao pequeno aparelho formas distintas de se integrar à vida cotidiana.",
+      "provenance": {
+        "source_fields_sha256": "967d8a0e53aa28e480d6066429db88bfbbd9059614b381eef03c3bde8376235f",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Jogos para levar ao longo do dia"
+    },
+    "feature-hirokazu-tanaka-sound": {
+      "title": "Hirokazu Tanaka: compondo com o hardware",
+      "summary": "Hirokazu Tanaka combinou composição, programação e trabalho no hardware de áudio do Game Boy. Suas lembranças relacionam as capacidades de um dispositivo portátil a escolhas musicais, enquanto seu relato sobre Metroid explica como a atmosfera e uma abertura acolhedora podiam coexistir.",
+      "provenance": {
+        "source_fields_sha256": "a4c90fd11567d7b18e19b1b8c5570bf7cac133258ccd270f44ca24c0f09ca1fa",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "feature-portable-engineering": {
+      "title": "Luz e pilhas longe de casa",
+      "summary": "O manual original do Game Boy recomenda boa iluminação e olhar diretamente para a tela. Um seletor de contraste altera a intensidade da imagem; mesmo uma tela aparentemente vazia pode simplesmente precisar de ajuste. A luz que chega à tela refletiva e o ângulo em que o aparelho é segurado afetam os jogos portáteis.",
+      "provenance": {
+        "source_fields_sha256": "39874a49a1a43c1671db8f1833bf7b1a2b0ebd8f8ad195310fb9ec5357c86c6f",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "daily-11-21": {
+      "title": "Super Nintendo Entertainment System",
+      "summary": "O Super Nintendo Entertainment System surgiu no Japão como Super Famicom. Cores, som e efeitos de fundo mais ricos sustentaram uma biblioteca variada, enquanto quatro botões frontais e dois superiores colocaram mais ações ao alcance dos jogadores.",
+      "provenance": {
+        "source_fields_sha256": "fd9b08f2db0a5e8f9f32d98aac8dfbf30f4e5a66565609e8c19ff5128cd4253b",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Super Famicom e a família Super Nintendo"
+    },
+    "sonic": {
+      "title": "Sonic the Hedgehog",
+      "summary": "Sonic the Hedgehog constrói um jogo de plataforma em torno da velocidade que os jogadores aprendem gradualmente a controlar. Rampas geram impulso, rolar transforma o movimento em ataque e anéis espalhados oferecem uma chance de recuperação após uma colisão.",
+      "provenance": {
+        "source_fields_sha256": "611319ef50b474245b92ee66c9a2e619732f2bb4205a25ba4a7889e92fa885c2",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Velocidade, rampas e uma chance de recuperação"
+    },
+    "sega-saturn": {
+      "title": "Sega Saturn",
+      "summary": "O Sega Saturn levou Virtua Fighter e outros jogos de arcade para casa, além de oferecer um vasto universo de jogos de luta e tiro em 2D. Seu hardware e lançamentos distintos moldaram experiências diferentes para desenvolvedores, comerciantes e jogadores em seus mercados.",
+      "provenance": {
+        "source_fields_sha256": "fd324899ef942b9eb307e03ebacc3b1c7b5da870bba3bc17c26ae28fdcf62419",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Jogos de arcade entre sprites e polígonos"
+    },
+    "feature-sega-saturn-multiple-markets": {
+      "title": "Os diferentes mercados do Saturn",
+      "summary": "Hideki Sato e Tom Kalinske recordaram o Saturn de posições distintas dentro da Sega. Seus relatos relacionam a trajetória do console no Japão e no exterior às ferramentas de desenvolvimento, ao conhecimento técnico existente, à preparação do varejo e ao momento do lançamento norte-americano.",
+      "provenance": {
+        "source_fields_sha256": "2ee6dbb9ef3bc652d7d95e9ab70633d1c8c5086c2a29c86fa4eb7d4c4dbc2154",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Hideki Sato e Tom Kalinske recordam o passado"
+    },
+    "playstation": {
+      "title": "PlayStation",
+      "summary": "O primeiro PlayStation da Sony combinou gráficos poligonais em tempo real com a capacidade de armazenamento dos CDs. Essa combinação ofereceu aos desenvolvedores espaço para áudio gravado, ilustrações e vídeos, junto de novas maneiras de movimentar personagens e câmeras em mundos tridimensionais.",
+      "provenance": {
+        "source_fields_sha256": "8a62519a4fa2d3d2a6c75bd2a0939a5ea3eb9f35a903062dfcb0b23f06911712",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Discos compactos e uma nova variedade de jogos"
+    },
+    "feature-playstation-industrial-design": {
+      "title": "As formas do primeiro PlayStation",
+      "summary": "O design industrial do PlayStation original deu ao console e ao controle um conjunto de formas reconhecíveis. Trinta anos depois, a Sony reutilizou suas cores e símbolos em novos aparelhos e pequenos acessórios, ligando os produtos comemorativos ao primeiro console.",
+      "provenance": {
+        "source_fields_sha256": "ffa36c58fbe422a318291da72a878c5d1c0c16fed00034e37e8c69539b83c0b6",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "nintendo-64": {
+      "title": "Nintendo 64",
+      "summary": "O Nintendo 64 trouxe um direcional analógico e quatro conexões para controles integradas aos jogos concebidos em espaços tridimensionais. Seu formato de cartucho influenciou a construção desses mundos, enquanto o multiplayer local tornou uma única televisão um espaço de jogo compartilhado.",
+      "provenance": {
+        "source_fields_sha256": "408ec418431cd93dd3c8d491b7f4da743e1098632908e3842f6f41396e2fc630",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Aprendendo a se mover pelo espaço"
+    },
+    "wikipedia-739181": {
+      "title": "Tekken 3",
+      "summary": "Tekken 3 introduz um elenco em grande parte renovado e dá a cada lutador a capacidade de esquiva lateral, permitindo movimentar-se ao redor do adversário em cada combate. A sequência de arcade da Namco chegou ao PlayStation com modos extras e tornou-se um grande sucesso nas duas plataformas.",
+      "provenance": {
+        "source_fields_sha256": "d51f753bdf7927b8e46867ae3ae2c813e4b14cf2531bb2aee850d9ccfcd87b2e",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "wikipedia-165561": {
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "summary": "The Legend of Zelda: Ocarina of Time levou a série de ação e aventura da Nintendo ao 3D. Link explora Hyrule através do tempo, enquanto o sistema de mira, controles sensíveis ao contexto e melodias tocadas na ocarina determinam como ele luta e avança.",
+      "provenance": {
+        "source_fields_sha256": "9c821a25363ffd28ceb1bda90408df21ee835dab2e9e3289e220a4b6c2909509",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "dreamcast": {
+      "title": "Dreamcast",
+      "summary": "O Dreamcast é o console da Sega construído em torno dos jogos de arcade, da experimentação e das possibilidades de jogar online. Seu modem e a unidade Visual Memory, equipada com tela, conectavam a televisão a experiências que podiam ir além dela.",
+      "provenance": {
+        "source_fields_sha256": "aa4d76b1c56e9f0ed280f638a5fb9539cee99f34e7c61e56b21130e16f97163b",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Um modem ao lado da televisão"
+    },
+    "playstation-2": {
+      "title": "PlayStation 2",
+      "summary": "O PlayStation 2 combina uma nova geração de jogos da Sony com filmes em DVD e compatibilidade com grande parte da biblioteca do PlayStation original. Mais tarde, os jogos em rede e a câmera EyeToy ampliaram as maneiras de utilizá-lo na sala de estar.",
+      "provenance": {
+        "source_fields_sha256": "5ec0b3a35f850b9bfddafeb6a9e47d5346a83a396669af02b003c4123fe484e9",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "DVD e Emotion Engine em um novo PlayStation"
+    },
+    "feature-playstation2-production": {
+      "title": "Chips, memória e o trabalho de criar jogos",
+      "summary": "As capacidades do PlayStation 2 dependiam de fábricas de chips e das ferramentas usadas pelas equipes de desenvolvimento. Os planos de produção da Sony e o relato da Naughty Dog sobre Jak and Daxter mostram como a fabricação, o gerenciamento de memória e os métodos cotidianos de trabalho moldaram o resultado.",
+      "provenance": {
+        "source_fields_sha256": "51d4f9cd32444b1913b3c409708cb7ea4e81af95fff5173790a3753a7376667c",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "workbook-03-21-game-boy-advance": {
+      "title": "Game Boy Advance",
+      "summary": "O Game Boy Advance combina uma tela colorida mais larga e botões superiores com um processador de 32 bits. Seu corpo horizontal muda a forma de segurar o aparelho, enquanto o suporte aos cartuchos anteriores traz uma biblioteca existente para a nova geração.",
+      "provenance": {
+        "source_fields_sha256": "0392abb404a047ccc9bebe51e623588da361623230ecb76f3bec499a1ca704ed",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Um portátil mais largo com processador de 32 bits"
+    },
+    "workbook-09-14-nintendo-gamecube": {
+      "title": "Nintendo GameCube",
+      "summary": "O Nintendo GameCube combina um pequeno disco óptico com um controle organizado em torno de um botão de destaque. Seu gabinete compacto, alça de transporte e quatro portas para controles favorecem partidas compartilhadas, enquanto um cabo lançado posteriormente conecta um Game Boy Advance para jogar em duas telas.",
+      "provenance": {
+        "source_fields_sha256": "473e0f5033e4be00cd3b93ede09d2e5d479d1e8977bbf7fc0a8af57324e07b00",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Um console compacto com espaço para quatro jogadores"
+    },
+    "xbox-halo": {
+      "title": "Xbox",
+      "summary": "O Xbox entrou no mercado de consoles com Halo como demonstração de combates com controle e de partidas entre amigos. A tela dividida e consoles interligados moldaram sua experiência social inicial, seguidos pelo serviço online Xbox Live.",
+      "provenance": {
+        "source_fields_sha256": "4b4100e5ec8457711ce56b59f1376f35f775035ccd18e54a85d07de8d2830b41",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Halo e a sala de estar conectada"
+    },
+    "feature-halo-accessible-fps": {
+      "title": "Decisões ao alcance dos dedos em um controle",
+      "summary": "Os controles de Halo colocam movimentação, mira e várias respostas ao alcance dos dedos. Uma entrevista inicial com Jaime Griesemer explica seu interesse em decisões táticas imediatas e cooperação; o manual original do Xbox mostra como o jogo lançado organizava essas ações.",
+      "provenance": {
+        "source_fields_sha256": "9a0d9a763dbd556adc0b7d781533fd36565d84264da57b8f9f759267ff5cb0ba",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "workbook-01-07-game-boy-advance-sp": {
+      "title": "Game Boy Advance SP",
+      "summary": "O Game Boy Advance SP transforma o portátil da Nintendo em um aparelho compacto e dobrável, com bateria recarregável e tela iluminada. Seu design facilitou jogar em ambientes pouco iluminados, enquanto a conexão compartilhada de carregamento e fones introduziu uma escolha prática para quem usava o adaptador da Nintendo.",
+      "provenance": {
+        "source_fields_sha256": "5615e5a51967c7181f716969bf5c7c4578ee3c85f18cf5f056a8e77d2261350c",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "O Game Boy Advance ganha formato dobrável e iluminação na tela"
+    },
+    "daily-12-02": {
+      "title": "Nintendo DS",
+      "summary": "O Nintendo DS combina duas telas, controles por toque, microfone e comunicação sem fio em um portátil dobrável. Seus botões tradicionais convivem com novas maneiras de desenhar, escrever e interagir, enquanto um segundo slot para cartuchos oferece suporte à biblioteca do Game Boy Advance.",
+      "provenance": {
+        "source_fields_sha256": "9d50e15bf228944080684e430d27e68fd921c6a0359da75420041810f302d531",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "feature-handheld-two-screens": {
+      "title": "Projetando duas telas",
+      "summary": "Os designers da Nintendo discutiram duas telas como forma de mostrar perspectivas diferentes simultaneamente. Mais tarde, o DSi XL levantou outra questão: como um portátil maior poderia ser convidativo sobre uma mesa e continuar fácil de enxergar para outras pessoas?",
+      "provenance": {
+        "source_fields_sha256": "06b092e3930b42a13fc4a4c7c8a83b59b0f9622fc0ce42f4f1f9c7071e702720",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "psp": {
+      "title": "PlayStation Portable",
+      "summary": "O primeiro portátil PlayStation da Sony combina tela widescreen, controles conhecidos e pequenos discos ópticos. O PSP também reproduz músicas e filmes e se conecta sem fio, trazendo séries consagradas e novas ideias portáteis para um aparelho concebido para o entretenimento além da sala de estar.",
+      "provenance": {
+        "source_fields_sha256": "3f05dd6a516870f16688cfe973cda07a978b60e85e660bb63ade428e6e48c660",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "daily-11-22": {
+      "title": "Xbox 360",
+      "summary": "O Xbox 360 reúne jogos em alta definição e um perfil de jogador persistente no mesmo painel. Amigos, conquistas e downloads acompanham os jogadores entre os títulos, enquanto o Xbox Live Arcade dá a jogos menores disponíveis para download um lugar ao lado dos lançamentos físicos do console.",
+      "provenance": {
+        "source_fields_sha256": "8b78b54916d9c269e97027c043dcde8e0c55607f5cb7c646b348f664c8fd071f",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "wii": {
+      "title": "Wii",
+      "summary": "O Wii tornou um controle sensível a movimentos o elemento central do console doméstico da Nintendo de 2006. Apontar e balançar funcionavam junto a controles mais familiares, enquanto Wii Sports apresentava essas ações por meio de atividades conhecidas. Miis, jogos antigos disponíveis para download e multiplayer local ajudaram o sistema a encontrar espaço nas salas de estar compartilhadas.",
+      "provenance": {
+        "source_fields_sha256": "58ccfdce590c7666d8a5f077c1f65105d01ee0d3d3d398d8361fc787af86ff47",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Aponte, movimente-se e jogue junto"
+    },
+    "feature-wii-social-design": {
+      "title": "Como Wii Sports moldou seu controle",
+      "summary": "Wii Sports foi desenvolvido por meio de experimentos compartilhados pelas equipes de controle e software da Nintendo. Protótipos de tênis ajudaram a definir o controle remoto, enquanto espectadores sugeriram maneiras de espalhar a diversão pela sala. O programa posterior de substituição das alças de pulso mostrou como o uso físico também moldou o design definitivo.",
+      "provenance": {
+        "source_fields_sha256": "78e5243f12f7315f1bde499e43cd4512839f907c8d26fc6aac345eb6401f73c0",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "workbook-03-02-nintendo-ds-lite": {
+      "title": "Nintendo DS Lite",
+      "summary": "O Nintendo DS Lite aprimorou o DS com um corpo mais fino, telas mais brilhantes e uma caneta stylus maior. Manteve a tela sensível ao toque, o microfone e os dois slots para cartuchos, levando as bibliotecas do DS e do Game Boy Advance a um design renovado, adequado a sessões curtas e partidas locais compartilhadas.",
+      "provenance": {
+        "source_fields_sha256": "7cf4acc2a33d076f83ac3ec79d6692a337c362e349ecc1bcc8945b374943f13c",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Duas telas em um corpo menor"
+    },
+    "playstation-3": {
+      "title": "PlayStation 3",
+      "summary": "O PlayStation 3 leva o console doméstico da Sony à era dos jogos em alta definição, dos filmes em Blu-ray e de uma biblioteca conectada. Seu disco rígido e a PlayStation Network oferecem downloads e serviços, enquanto o Cell introduz um desafio diferente de desenvolvimento. Os controles de movimento Sixaxis, a vibração do DualShock e jogos de novos estúdios dão ao hardware diversas direções criativas.",
+      "provenance": {
+        "source_fields_sha256": "7c2b6f369879730650ffbd6b06077cc635b80e87acc6851bee5dcd58dc55afcb",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Blu-ray, disco rígido e PlayStation Network"
+    },
+    "nintendo-3ds": {
+      "title": "Nintendo 3DS",
+      "summary": "O Nintendo 3DS mantém o formato portátil de duas telas e acrescenta profundidade sem óculos. Câmeras, controles de movimento e conexões ativas durante o modo de repouso ampliam as funções do aparelho para além dos cartuchos, enquanto o Circle Pad oferece aos jogos uma nova forma de controlar o movimento.",
+      "provenance": {
+        "source_fields_sha256": "1647703755f641e12dd6903f62f221cf658c887e58f5061718ed088a2b200613",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "daily-11-18": {
+      "title": "Wii U",
+      "summary": "O Wii U é o primeiro console doméstico HD da Nintendo, construído em torno da televisão e de um GamePad com tela sensível ao toque. As telas separadas podem oferecer aos jogadores informações e papéis diferentes ou permitir a transferência de um jogo compatível da tela compartilhada para o controle.",
+      "provenance": {
+        "source_fields_sha256": "dcc04a1d8db0f5d6a1b1e1b602d58000de984c5fbfb3ce1dbfe4cb1d9f6c6f49",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Duas telas na mesma sala de estar"
+    },
+    "playstation-4": {
+      "title": "PlayStation 4",
+      "summary": "O PlayStation 4 incorpora gravação, transmissão e compartilhamento ao console doméstico da Sony. O botão SHARE do DualShock 4 facilita compartilhar um momento de um jogo, enquanto o Remote Play, o PlayStation VR e o modelo Pro, lançado depois, ampliam as possibilidades de experimentar sua biblioteca.",
+      "provenance": {
+        "source_fields_sha256": "9d04198ab20039d771afd78d08c67b1fefac28d62ba07da161b9f0ffc8cc7189",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Jogar e compartilhar o mesmo momento"
+    },
+    "xbox-one": {
+      "title": "Xbox One",
+      "summary": "A Microsoft apresentou o Xbox One como um sistema de entretenimento para a sala de estar que combinava jogos, televisão e controle por voz com Kinect. Sua trajetória também trouxe jogos antigos do Xbox de volta à biblioteca, novos modelos S e X e o catálogo por assinatura do Game Pass.",
+      "provenance": {
+        "source_fields_sha256": "8594a2c220faee6b953f5f29feed416708af9c78dfc565015116f3b3709d1f47",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Jogos e entretenimento na sala de estar"
+    },
+    "switch": {
+      "title": "Nintendo Switch",
+      "summary": "A Nintendo combina uma tela portátil, controles removíveis e uma base para TV em um único sistema. A transição entre essas configurações mantém disponíveis o mesmo jogo e os dados salvos, enquanto um par de Joy-Con também pode se transformar em dois controles para partidas locais.",
+      "provenance": {
+        "source_fields_sha256": "0f0bd4956b224f4827c566d7b148409fe3e44cdae21882f07cd0ad0c35121354",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Um jogo, diferentes lugares"
+    },
+    "feature-switch-hybrid-routine": {
+      "title": "Nintendo Switch: um console muda de ambiente",
+      "summary": "As configurações portáteis do Nintendo Switch surgiram a partir de peças removíveis. Sua apresentação mostrou como essas peças transferiam o jogo entre ambientes; mais tarde, o projeto do modelo OLED aprimorou a tela e o suporte, mantendo as conexões existentes dos controles e da base.",
+      "provenance": {
+        "source_fields_sha256": "c3120b2814e0a6105439163c6e9b9daf745c39380a10148d037403a7c2163060",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Como o Nintendo Switch muda de ambiente"
+    },
+    "xbox-series-s": {
+      "title": "Xbox Series S",
+      "summary": "O Xbox Series S reúne o processador, os recursos do SSD e o controle da geração em um console menor e exclusivamente digital. Seus recursos gráficos e capacidade de armazenamento reduzidos determinam um objetivo diferente do Series X, enquanto o Quick Resume e os lançamentos compatíveis com o Smart Delivery conectam os dois sistemas.",
+      "provenance": {
+        "source_fields_sha256": "fc0170686a951ce18fd3f0bffa90b1ba80a341c5b86b159f95ca11e065029ffc",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "xbox-series-x": {
+      "title": "Xbox Series X",
+      "summary": "O Xbox Series X organiza processador, refrigeração e SSD dentro de uma torre compacta concebida para jogos em resoluções mais altas. Quick Resume, retrocompatibilidade e armazenamento expansível complementam esse hardware, enquanto a unidade de discos mantém os lançamentos físicos na nova geração da Microsoft.",
+      "provenance": {
+        "source_fields_sha256": "db941316433ddefadcf406e3f8f7f7a56c9ba33afb1b390ae243ab0fb2555ba7",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "playstation-5": {
+      "title": "PlayStation 5",
+      "summary": "O PlayStation 5 combina armazenamento rápido, áudio espacial e um controle projetado para transmitir resistência e detalhes de superfícies. Suas versões com disco e digital compartilham o hardware principal, enquanto Astro’s Playroom apresenta esses recursos por meio de um jogo incluído no console.",
+      "provenance": {
+        "source_fields_sha256": "291f5ddfd1f69f2ce1f4f83ca0492213a67e44c22d0b6a43416d53d24afb7317",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "steam-deck": {
+      "title": "Steam Deck",
+      "summary": "O PC portátil da Valve leva uma biblioteca Steam a um aparelho concebido para ser segurado. SteamOS, Proton e controles adaptáveis conectam jogos projetados para diferentes tipos de computador a uma tela portátil.",
+      "provenance": {
+        "source_fields_sha256": "93db9f2e52217fbc48cc1a0b6d89b7dc319368d239a10f361895794bdd9a0f9a",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "feature-portable-pc-return": {
+      "title": "Steam Deck: os projetos por trás do portátil",
+      "summary": "Steam Controller, Steam Link e Steam Machines forneceram ideias e software que a Valve depois reuniu no Steam Deck. A história do portátil conecta experimentos em controles, transmissão de jogos e compatibilidade.",
+      "provenance": {
+        "source_fields_sha256": "f65f03ef4f108d487e9b10b5e013f213b3291d7df2f9c5b8bb65cbc86324fd23",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "switch-2": {
+      "title": "Nintendo Switch 2",
+      "summary": "O Switch 2 mantém os modos portátil, de mesa e de televisão, enquanto introduz Joy-Con 2 magnéticos, controles semelhantes a um mouse e conversas compartilhadas. GameShare, compatibilidade com uma biblioteca existente e novos formatos de armazenamento e cartões de jogo relacionam seu design físico à forma como as pessoas reúnem jogos.",
+      "provenance": {
+        "source_fields_sha256": "202d330183ed6780ce46390452c0322bdb0a65f2be9aa1ef7aea8ae1dc39a7a6",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "hardware-master-system": {
+      "title": "Master System / Sega Mark III",
+      "summary": "O Mark III da Sega tornou-se o Master System no exterior. Conversões de arcade, Phantasy Star e uma longa trajetória na Europa e no Brasil deram a essa família de oito bits uma identidade que foi além da competição com a Nintendo.",
+      "provenance": {
+        "source_fields_sha256": "787dba93a8d0aa1d05e3e300030159a40592a34a6fe9cf292e42aa9d08900d26",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "O universo de oito bits da Sega, em casa"
+    },
+    "hardware-playstation-vita": {
+      "title": "PlayStation Vita",
+      "summary": "O PlayStation Vita combinou dois direcionais analógicos com toque, movimento e uma tela de cores vivas. Seus jogos exploraram tanto a promessa de uma experiência portátil semelhante à dos consoles de mesa quanto ideias próprias desse aparelho incomum.",
+      "provenance": {
+        "source_fields_sha256": "cd3b108aed02b0a1726f85eff458dd517b14288e1040cd201a86bbed0e394dc1",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Um PlayStation para segurar com as duas mãos"
+    },
+    "hardware-pc-engine": {
+      "title": "PC Engine / TurboGrafx-16",
+      "summary": "O PC Engine da NEC e da Hudson reuniu uma ambiciosa máquina de jogos em um gabinete notavelmente pequeno. HuCards, conversões de arcade e uma expansão pioneira em CD levaram sua identidade muito além do formato do console original.",
+      "provenance": {
+        "source_fields_sha256": "f9618108e608dad699d67d216e2f51b475f45caf263ea9a02d4a7495eeae8771",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Uma ambição de arcade em uma pequena caixa branca"
+    },
+    "hardware-neo-geo": {
+      "title": "Neo Geo",
+      "summary": "O Neo Geo da SNK conectou o sistema de arcade MVS ao console doméstico AES por meio de hardware muito semelhante. Grandes cartuchos, controles característicos e uma biblioteca excepcional em duas dimensões tornaram a fidelidade aos arcades tanto seu atrativo quanto sua promessa cara.",
+      "provenance": {
+        "source_fields_sha256": "a69ae14058ae2ae90033f32d723f423e874da5416d2c37bb8e02c9a90dff287d",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "O arcade chega em casa sem encolher"
+    },
+    "hardware-game-gear": {
+      "title": "Game Gear",
+      "summary": "O Game Gear levou os jogos de oito bits da Sega a uma tela colorida retroiluminada. Seus cartuchos, sintonizador de TV e alto consumo de pilhas revelam o atrativo e os compromissos dos jogos portáteis coloridos em 1990.",
+      "provenance": {
+        "source_fields_sha256": "e4ca91298a47077d6210e13f5155cfc57d0200cbed31f2bba4eb5f3f342419e8",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "As cores viajam com a Sega"
+    },
+    "colecovision-1982": {
+      "title": "ColecoVision",
+      "summary": "O ColecoVision levou jogos de arcade conhecidos para casa com Donkey Kong, cartuchos intercambiáveis e uma série de expansões ambiciosas. Sua curta vida comercial também retrata a instabilidade do mercado americano de jogos no início da década de 1980.",
+      "provenance": {
+        "source_fields_sha256": "41e232648fc8418497857c35aab8277d2fa76f553efd5cb2e8b570358529effe",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "atari-jaguar-1993": {
+      "title": "Atari Jaguar",
+      "summary": "O Atari Jaguar tentou recuperar um lugar na sala de estar com arquitetura diferenciada e uma identidade ousada de 64 bits. Jogos como Tempest 2000 e Alien vs Predator mostraram suas possibilidades, mas construir uma plataforma sustentável revelou-se mais difícil que anunciá-la.",
+      "provenance": {
+        "source_fields_sha256": "9309e8efd68d57b3220e0e0e636413a1186d1c88e5b7e9a8d80da48b0ea26fd7",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "3do-interactive-multiplayer-1993": {
+      "title": "3DO Interactive Multiplayer",
+      "summary": "O 3DO propôs uma plataforma compartilhada baseada em CDs que diferentes fabricantes poderiam produzir. O primeiro aparelho da Panasonic chegou em 1993, seguido de jogos distintos e outros modelos de hardware, mas seu ambicioso modelo de negócios enfrentou concorrentes mais baratos e com maior suporte.",
+      "provenance": {
+        "source_fields_sha256": "c5b74303226519dac434a2e14859776c56e01d30348e19ff821188db4e8cf755",
+        "mode": "Brazilian Portuguese translation from current English source"
+      }
+    },
+    "hardware-game-and-watch": {
+      "title": "Game & Watch",
+      "summary": "O Game & Watch da Nintendo combinava jogo e relógio em um aparelho de bolso. Suas figuras fixas de LCD incentivavam regras inventivas, enquanto modelos posteriores introduziram telas dobráveis, um direcional em cruz e novas formas de jogar junto.",
+      "provenance": {
+        "source_fields_sha256": "daccc85645fd040ae82b47e92e3719d539f23cff066cb8c47a89ea072dea952b",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "A Nintendo abre espaço para jogar no bolso"
+    },
+    "hardware-amiga-cd32": {
+      "title": "Amiga CD32",
+      "summary": "O Amiga CD32 incorporou grande parte da tecnologia do Amiga 1200 a um console baseado em CDs. Seus jogos, controle e conector de expansão mostram a Commodore tentando alcançar a sala de estar sem abandonar sua tradição ligada aos computadores.",
+      "provenance": {
+        "source_fields_sha256": "2a69c7b432e449450feccb8cefd5d6084812f598b575445011bfe3349146eaef",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "A Commodore leva o Amiga à televisão"
+    },
+    "hardware-sega-sg-1000": {
+      "title": "SG-1000",
+      "summary": "Lançado junto do computador SC-3000 em 1983, o SG-1000 iniciou a história dos consoles domésticos da Sega. Cartuchos compartilhados, acessórios de teclado e reformulações posteriores revelam uma empresa aprendendo a levar seus jogos dos arcades para dentro de casa.",
+      "provenance": {
+        "source_fields_sha256": "3a8561f91263c8ec34494cc8feb11d770b6c21a6eb8cea7e38308754ff7484ea",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "O primeiro console doméstico da Sega"
+    },
+    "hardware-apple-ii": {
+      "title": "Apple II",
+      "summary": "O projeto de Steve Wozniak reuniu gráficos coloridos, teclado e espaço para expansão em um computador pronto para uso. Apresentado em 1977, o Apple II encontrou lugar nas planilhas, nas salas de aula e nos primeiros jogos influentes.",
+      "provenance": {
+        "source_fields_sha256": "53c5f7d01094286adf988ad84518747ce16c9745d4a9c2e476771b74ec81221b",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Um computador que as pessoas podiam personalizar"
+    },
+    "hardware-virtual-boy": {
+      "title": "Virtual Boy",
+      "summary": "Lançado no Japão em julho de 1995, o Virtual Boy apresentava imagens vermelhas separadas para cada olho. A Nintendo construiu uma nova forma de jogar em torno dessa profundidade, mas o sistema de mesa teve dificuldade para encontrar público e uma breve trajetória comercial.",
+      "provenance": {
+        "source_fields_sha256": "2f7a9c1b67133a3600520578f8805d6e663b76190140c0dc526676dec95359d2",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "A Nintendo coloca profundidade dentro de um visor vermelho"
+    },
+    "hardware-sega-32x": {
+      "title": "Sega 32X",
+      "summary": "A expansão da Sega de 1994 acrescentava dois processadores de 32 bits a um Mega Drive ou Genesis existente. Oferecia outro caminho rumo aos jogos poligonais, mas chegou junto do Saturn e teve dificuldade para estabelecer uma biblioteca de software duradoura.",
+      "provenance": {
+        "source_fields_sha256": "64355656e700b4f0050db70c9a483c982e42a513cf19133923474d824be308ec",
+        "mode": "Brazilian Portuguese translation from current English source"
+      },
+      "subtitle": "Uma nova máquina construída sobre o Mega Drive"
+    }
+  }
+}
