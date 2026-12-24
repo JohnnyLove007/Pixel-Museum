@@ -83,33 +83,63 @@ class Translator:
         return self.tok.convert_ids_to_tokens(self.tok.encode(TAG+s, truncation=False))
     def split(self,s):
         # Split only when needed; retain full paragraphs as separate output slots.
-        if len(self.tokens(s)) <= 300:
+        if len(self.tokens(s)) <= 160:
             return [s]
-        words = re.findall(r"\S+\s*",s)
+        sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ“‘])",s)
+        words=[]
+        for sentence in sentences:
+            if len(self.tokens(sentence)) <= 160:
+                words.append(sentence+" ")
+            else:
+                words.extend(re.findall(r"\S+\s*",sentence+" "))
         parts, current = [], ""
         for word in words:
-            if current and len(self.tokens(current+word)) > 300:
+            if current and len(self.tokens(current+word)) > 160:
                 parts.append(current.strip())
                 current = ""
             current += word
         if current.strip():
             parts.append(current.strip())
-        if any(len(self.tokens(t))>300 for t in parts):
+        if any(len(self.tokens(t))>160 for t in parts):
             raise ValueError("Unusually long token; refusing truncation")
         return parts
+    def batch(self,texts,beam=2):
+        encoded=[self.tokens(t) for t in texts]
+        return self.engine.translate_batch(encoded,max_batch_size=1200,batch_type="tokens",
+            beam_size=beam,max_decoding_length=512,return_scores=False,
+            no_repeat_ngram_size=4,repetition_penalty=1.05)
+    def decode(self,src,res):
+        seq=res.hypotheses[0]
+        value=self.tok.decode(self.tok.convert_tokens_to_ids(seq),skip_special_tokens=True).strip()
+        if len(seq)>=512 or not value or "\0" in value or re.search(r">>[a-zA-Z_]+<<",value):
+            return None
+        # Excessive expansion is symptomatic of repetition in Marian outputs.
+        if len(seq)>max(30,3*len(self.tokens(src))+12):
+            return None
+        return value
+    def retry(self,s):
+        # Never keep a truncated result: bisect the source text and translate again.
+        result=self.decode(s,self.batch([s],beam=1)[0])
+        if result is not None:
+            return result
+        words=s.split()
+        if len(words)>1:
+            midpoint=len(words)//2
+            a,b=" ".join(words[:midpoint])," ".join(words[midpoint:])
+            return self.retry(a)+" "+self.retry(b)
+        # A single untranslatable product name, code or punctuation is preserved.
+        print("Review single-token fallback:",repr(s),flush=True)
+        return s
     def translate(self,texts):
-        out = {}
+        out={}
         for start in range(0,len(texts),96):
             batch=texts[start:start+96]
-            encoded=[self.tokens(t) for t in batch]
-            results=self.engine.translate_batch(encoded, max_batch_size=1200, batch_type="tokens", beam_size=2, max_decoding_length=512, return_scores=False)
+            results=self.batch(batch)
             for src,res in zip(batch,results):
-                seq=res.hypotheses[0]
-                assert len(seq)<512, "Translation reached decoding limit"
-                value=self.tok.decode(self.tok.convert_tokens_to_ids(seq),skip_special_tokens=True).strip()
-                assert value and "\0" not in value, "Empty translation"
-                # Remove any unexpected control tokens rather than writing them into catalog.
-                assert not re.search(r">>[a-zA-Z_]+<<",value), value
+                value=self.decode(src,res)
+                if value is None:
+                    value=self.retry(src)
+                assert value and "\0" not in value
                 out[src]=value
         return out
 
