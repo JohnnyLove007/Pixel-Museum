@@ -1,0 +1,82 @@
+name: Integrate tested PT-BR catalog into the contribution
+on:
+  push:
+    branches: [ci/pt-br-catalog-full]
+    paths: ['.github/workflows/pt-br-integrate-tested-catalog.yml']
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the translated candidate and manual corrections (text only)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /content/museum-locales/pt.json
+            /test-builds/pt-br-catalog/manual-review-patches.json
+          persist-credentials: false
+      - name: Check out the tested PR base (text only)
+        uses: actions/checkout@v4
+        with:
+          ref: 1479577a51fa20f806d4d24697f98fa274bb465c
+          path: target
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source-data.json
+            /content/catalog.json.gz
+            /content/human-history.json
+            /content/museum-locales/pt.json
+            /tools/project-reviewed-locales.py
+      - name: Apply all 29 reviewed corrections and validate against actual source and tested runtime
+        run: |
+          python3 - <<'PY'
+          import gzip, hashlib, json, runpy
+          from pathlib import Path
+          def load(path):
+              return json.loads(Path(path).read_text(encoding='utf-8'))
+          translated=load('candidate/content/museum-locales/pt.json')
+          patches=load('candidate/test-builds/pt-br-catalog/manual-review-patches.json')['patches']
+          assert len(translated['entries'])==2922 and len(patches)==29
+          applied=set()
+          for patch in patches:
+              key,field,index=patch['id'],patch['field'],patch['index']
+              entry=translated['entries'][key]
+              assert entry['provenance']['source_fields_sha256']==patch['source_fields_sha256']
+              assert (key,field,index) not in applied
+              assert field=='body' and 0<=index<len(entry[field])
+              entry[field][index]=patch['text']
+              applied.add((key,field,index))
+          root=Path('target')
+          descriptor=next(r for r in load(root/'source-data.json')['compressed_files'] if r['path']=='content/catalog.json')
+          source=gzip.decompress((root/descriptor['archive']).read_bytes())
+          assert len(source)==descriptor['bytes'] and hashlib.sha256(source).hexdigest()==descriptor['sha256']
+          catalogs=[json.loads(source),load(root/'content/human-history.json')]
+          validator=runpy.run_path(str(root/'tools/project-reviewed-locales.py'))
+          runtime,audit=validator['project'](translated,catalogs,'pt')
+          assert len(runtime['entries'])==2922 and not audit['stale'] and not audit['not_in_package']
+          assert sum(len(e['body']) for e in runtime['entries'].values())==11462
+          canonical=json.dumps(runtime,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
+          digest=hashlib.sha256(canonical).hexdigest()
+          assert digest=='f2baff1a7244a3d48646eb07460878765e14ed865d0598b09035c1f82c6f7488',digest
+          print('Verified exact match with the tested runtime: 2922 entries, 11462 body paragraphs, 29 manual corrections; SHA256:',digest)
+          out=root/'content/museum-locales/pt.json'
+          out.write_text(json.dumps(translated,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PY
+      - name: Commit only the validated catalog to the existing PR branch
+        working-directory: target
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "1479577a51fa20f806d4d24697f98fa274bb465c"
+          test "$(git ls-remote origin refs/heads/feature/pt-br-localization | cut -f1)" = "$(git rev-parse HEAD)"
+          git add content/museum-locales/pt.json
+          test "$(git diff --cached --name-only)" = "content/museum-locales/pt.json"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Complete PT-BR museum catalog localization with reviewed corrections'
+          git push origin HEAD:refs/heads/feature/pt-br-localization
+          git log -1 --oneline
