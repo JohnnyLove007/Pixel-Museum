@@ -88,6 +88,16 @@ jobs:
           Path("inventory").mkdir(exist_ok=True)
           Path("inventory/pt-catalog-inventory.json").write_text(json.dumps(status, indent=2, ensure_ascii=False)+"\n")
           Path("inventory/pt-legacy-candidates.json").write_text(json.dumps(result, indent=2, ensure_ascii=False)+"\n")
+          pilot = {}
+          wanted = ("famicom wars", "super mario bros. 3", "sonic the hedgehog", "joystick", "the legend of zelda: ocarina of time", "tekken 3")
+          for catalog in catalogs:
+              for entry in catalog["entries"]:
+                  title = entry.get("title","").casefold()
+                  if entry.get("kind") == "console" or any(s in title for s in wanted):
+                      for owner in [entry, *entry.get("editorial_features", [])]:
+                          pilot[owner["id"]] = {"kind": owner.get("kind",entry.get("kind","")), "year": entry.get("year"), "source_fields_sha256": source_hash(owner), **source_fields(owner)}
+          Path("inventory/pt-pilot-source.json").write_text(json.dumps({"entries":pilot}, ensure_ascii=False, indent=2)+"\n")
+          print("Pilot source records:", len(pilot))
           PY
 
       - name: Save review-only inventory
