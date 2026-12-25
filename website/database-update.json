@@ -2,21 +2,21 @@
   "schema_version": 1,
   "database_id": "pixel-museum",
   "minimum_reader": 1,
-  "revision": 6,
-  "version": "2026.11.04",
+  "revision": 7,
+  "version": "2026.12.25",
   "notes": {
-    "en": "New gaming history and creator biographies, landmark albums and films, improved archive images and expanded licensed soundtracks.",
-    "it": "Nuove storie e biografie dei creatori, album e film fondamentali, immagini d’archivio migliorate e colonne sonore su licenza ampliate.",
-    "fr": "Nouvelles histoires et biographies de créateurs, albums et films incontournables, images d’archives améliorées et sélections musicales enrichies.",
-    "de": "Neue Spielegeschichte und Biografien, bedeutende Alben und Filme, bessere Archivbilder und erweiterte lizenzierte Musik.",
-    "es": "Nuevas historias y biografías de creadores, álbumes y películas fundamentales, mejores imágenes de archivo y más música con licencia."
+    "en": "Five new exhibits: The Game Awards 2026, Rayman Legends Retold, World of Warcraft: Forever, Phantom Blade Zero and Final Fantasy Resonance.",
+    "it": "Cinque nuove schede: The Game Awards 2026, Rayman Legends Retold, World of Warcraft: Forever, Phantom Blade Zero e Final Fantasy Resonance.",
+    "fr": "Cinq nouvelles fiches : The Game Awards 2026, Rayman Legends Retold, World of Warcraft: Forever, Phantom Blade Zero et Final Fantasy Resonance.",
+    "de": "Fünf neue Exponate: The Game Awards 2026, Rayman Legends Retold, World of Warcraft: Forever, Phantom Blade Zero und Final Fantasy Resonance.",
+    "es": "Cinco fichas nuevas: The Game Awards 2026, Rayman Legends Retold, World of Warcraft: Forever, Phantom Blade Zero y Final Fantasy Resonance."
   },
   "files": [
     {
       "path": "content/catalog.json",
-      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.11.03-r6/database-6-f807e05706d81ecff73c6474c02770a69894dab4a87ffbc052e2b19657eaf288.json",
-      "sha256": "f807e05706d81ecff73c6474c02770a69894dab4a87ffbc052e2b19657eaf288",
-      "bytes": 41165832
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-c8d44314c522101135f12ae42206b9c6962ea7ce6a2df36f9782ba3fd952fba9.json",
+      "sha256": "c8d44314c522101135f12ae42206b9c6962ea7ce6a2df36f9782ba3fd952fba9",
+      "bytes": 41201111
     },
     {
       "path": "content/human-history.json",
@@ -32,15 +32,15 @@
     },
     {
       "path": "content/credits.json",
-      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.11.03-r6/database-6-533e8ed897ad8d69ec60eb829183ac4a577036a1f796b6c715ef5013e4cea480.json",
-      "sha256": "533e8ed897ad8d69ec60eb829183ac4a577036a1f796b6c715ef5013e4cea480",
-      "bytes": 249735
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-35ea3a1846767b30268c0f4f7e1583437197c327681883140016da3d5ae7f450.json",
+      "sha256": "35ea3a1846767b30268c0f4f7e1583437197c327681883140016da3d5ae7f450",
+      "bytes": 251053
     },
     {
       "path": "content/collection-image-supplements.json",
-      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.11.03-r6/database-6-109be93132e0b080508a783eebd87085623ad559f849cc6b23b6d566d988a106.json",
-      "sha256": "109be93132e0b080508a783eebd87085623ad559f849cc6b23b6d566d988a106",
-      "bytes": 2852444
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-cc75fda65644c4942b95819e3048d75185b28eb4fd13b3e9b4368357392f51b9.json",
+      "sha256": "cc75fda65644c4942b95819e3048d75185b28eb4fd13b3e9b4368357392f51b9",
+      "bytes": 2875503
     },
     {
       "path": "content/locales/en.json",
@@ -50,27 +50,27 @@
     },
     {
       "path": "content/locales/it.json",
-      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.11.03-r6/database-6-3f3b3947659b8013030d949012a53a0daa9a5b559c733fa9a8b18cc193617b44.json",
-      "sha256": "3f3b3947659b8013030d949012a53a0daa9a5b559c733fa9a8b18cc193617b44",
-      "bytes": 7085520
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-be9658e268bbf514bf12f122f30d55c907eebb41fb0b2ad1150a860b17932c62.json",
+      "sha256": "be9658e268bbf514bf12f122f30d55c907eebb41fb0b2ad1150a860b17932c62",
+      "bytes": 7099538
     },
     {
       "path": "content/locales/es.json",
-      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.11.03-r6/database-6-0dc79daa23ca3061a5fb0a6ca255410fcb8f9b0ed5fff735bbffb9279a1fff2e.json",
-      "sha256": "0dc79daa23ca3061a5fb0a6ca255410fcb8f9b0ed5fff735bbffb9279a1fff2e",
-      "bytes": 7029356
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-42145bbac29cd3540352895a64bf0fde9e42eb3c0e03101ed246862189417814.json",
+      "sha256": "42145bbac29cd3540352895a64bf0fde9e42eb3c0e03101ed246862189417814",
+      "bytes": 7043756
     },
     {
       "path": "content/locales/fr.json",
-      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.11.03-r6/database-6-30bbe61058a36aab270e16dd6f587704e0cd5d2c74aa00c5052b88a622ea4a55.json",
-      "sha256": "30bbe61058a36aab270e16dd6f587704e0cd5d2c74aa00c5052b88a622ea4a55",
-      "bytes": 7242092
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-fe79121dce63d49e5d008d32ea7affc8d36e243636c5c74ecd8c9ed61612857e.json",
+      "sha256": "fe79121dce63d49e5d008d32ea7affc8d36e243636c5c74ecd8c9ed61612857e",
+      "bytes": 7257095
     },
     {
       "path": "content/locales/de.json",
-      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.11.03-r6/database-6-29cf3ed809a5f47d17996ce03ea71f3b60e095fd201a7dbbc72df9b7eebd2cce.json",
-      "sha256": "29cf3ed809a5f47d17996ce03ea71f3b60e095fd201a7dbbc72df9b7eebd2cce",
-      "bytes": 7216242
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-2e8400a6bf1010c1fde01d272ece6c22ef0addfe78eb7a43c59e9d01e5c622e1.json",
+      "sha256": "2e8400a6bf1010c1fde01d272ece6c22ef0addfe78eb7a43c59e9d01e5c622e1",
+      "bytes": 7231020
     },
     {
       "path": "content/ui-locales/en.json",
@@ -21635,6 +21635,162 @@
       "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.11.03-r6-media2/database-6-5ce3b253029d4bce1ae08b7d215f792989a9dbdbd821322b10819701b5bf9267.wav",
       "sha256": "5ce3b253029d4bce1ae08b7d215f792989a9dbdbd821322b10819701b5bf9267",
       "bytes": 14075500
+    },
+    {
+      "path": "assets/image-supplements/1ca486e6c7bcafc68de2b916cbc4a69eddf207d040827ede3dee59fc7eb2750c.webp",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-1ca486e6c7bcafc68de2b916cbc4a69eddf207d040827ede3dee59fc7eb2750c.webp",
+      "sha256": "1ca486e6c7bcafc68de2b916cbc4a69eddf207d040827ede3dee59fc7eb2750c",
+      "bytes": 186864
+    },
+    {
+      "path": "assets/image-supplements/a51bb2fa213ba8df5eeef7069c8015bbf2eb841028b559510f23d712549f327b.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-a51bb2fa213ba8df5eeef7069c8015bbf2eb841028b559510f23d712549f327b.jpg",
+      "sha256": "a51bb2fa213ba8df5eeef7069c8015bbf2eb841028b559510f23d712549f327b",
+      "bytes": 159319
+    },
+    {
+      "path": "assets/image-supplements/8af8e6adf6cf4151ad5b6f4a34b784eac46d0b4c13c152d2751882e426e3506f.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-8af8e6adf6cf4151ad5b6f4a34b784eac46d0b4c13c152d2751882e426e3506f.jpg",
+      "sha256": "8af8e6adf6cf4151ad5b6f4a34b784eac46d0b4c13c152d2751882e426e3506f",
+      "bytes": 512296
+    },
+    {
+      "path": "assets/image-supplements/ec770c741fe25318190bf8087890ed64014dea8fcceab87725a201fa8147c91e.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-ec770c741fe25318190bf8087890ed64014dea8fcceab87725a201fa8147c91e.jpg",
+      "sha256": "ec770c741fe25318190bf8087890ed64014dea8fcceab87725a201fa8147c91e",
+      "bytes": 366584
+    },
+    {
+      "path": "assets/image-supplements/5ab96ec7592c43e2fbf62456ebc277e95a7be9fdfbf2f010e2a6ba4ec6fbe3c5.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-5ab96ec7592c43e2fbf62456ebc277e95a7be9fdfbf2f010e2a6ba4ec6fbe3c5.jpg",
+      "sha256": "5ab96ec7592c43e2fbf62456ebc277e95a7be9fdfbf2f010e2a6ba4ec6fbe3c5",
+      "bytes": 1197063
+    },
+    {
+      "path": "assets/image-supplements/fc5bbd5294458b754573c15353c112c4b242d5e6d4d43df5b2e9c012a7e1cf94.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-fc5bbd5294458b754573c15353c112c4b242d5e6d4d43df5b2e9c012a7e1cf94.jpg",
+      "sha256": "fc5bbd5294458b754573c15353c112c4b242d5e6d4d43df5b2e9c012a7e1cf94",
+      "bytes": 212322
+    },
+    {
+      "path": "assets/image-supplements/c8eb33ee6c795dadcbff595a8cebd84f8202f944f7b7a9b62b3fd4165a03ae92.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-c8eb33ee6c795dadcbff595a8cebd84f8202f944f7b7a9b62b3fd4165a03ae92.jpg",
+      "sha256": "c8eb33ee6c795dadcbff595a8cebd84f8202f944f7b7a9b62b3fd4165a03ae92",
+      "bytes": 542669
+    },
+    {
+      "path": "assets/image-supplements/2d54da09962d86d11343ae1dcf247a88fbb0565d852addb44201e75e18f9d198.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-2d54da09962d86d11343ae1dcf247a88fbb0565d852addb44201e75e18f9d198.jpg",
+      "sha256": "2d54da09962d86d11343ae1dcf247a88fbb0565d852addb44201e75e18f9d198",
+      "bytes": 607719
+    },
+    {
+      "path": "assets/image-supplements/284b8bfdad05f95ff6109ed8ac4b3eef949c5f93c6a2b927f5f83b0d4c24c938.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-284b8bfdad05f95ff6109ed8ac4b3eef949c5f93c6a2b927f5f83b0d4c24c938.jpg",
+      "sha256": "284b8bfdad05f95ff6109ed8ac4b3eef949c5f93c6a2b927f5f83b0d4c24c938",
+      "bytes": 537922
+    },
+    {
+      "path": "assets/image-supplements/8cf408c44566d52b1c72c19bb078d9685a7cb49a7ffcedec809e989f58675b94.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-8cf408c44566d52b1c72c19bb078d9685a7cb49a7ffcedec809e989f58675b94.jpg",
+      "sha256": "8cf408c44566d52b1c72c19bb078d9685a7cb49a7ffcedec809e989f58675b94",
+      "bytes": 613698
+    },
+    {
+      "path": "assets/image-supplements/a4b4663d45f7cb6b2d019692eadf6530c37ff585dd895adaafd61c859e3313bb.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-a4b4663d45f7cb6b2d019692eadf6530c37ff585dd895adaafd61c859e3313bb.jpg",
+      "sha256": "a4b4663d45f7cb6b2d019692eadf6530c37ff585dd895adaafd61c859e3313bb",
+      "bytes": 525355
+    },
+    {
+      "path": "assets/image-supplements/ad4fa8b10f66ad5879cdf99b824aecadeb4ad0d0c2ff2c3d1d31e797b86b53fb.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-ad4fa8b10f66ad5879cdf99b824aecadeb4ad0d0c2ff2c3d1d31e797b86b53fb.jpg",
+      "sha256": "ad4fa8b10f66ad5879cdf99b824aecadeb4ad0d0c2ff2c3d1d31e797b86b53fb",
+      "bytes": 784172
+    },
+    {
+      "path": "assets/image-supplements/76929f7e2eb28db297ac128ed4cded9d0eff0e606142ffc714081e288801731c.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-76929f7e2eb28db297ac128ed4cded9d0eff0e606142ffc714081e288801731c.jpg",
+      "sha256": "76929f7e2eb28db297ac128ed4cded9d0eff0e606142ffc714081e288801731c",
+      "bytes": 253682
+    },
+    {
+      "path": "assets/image-supplements/31dd49c8d57fedec73b384d5fd7610334aa537e97faee74ce2d99f5782e53f07.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-31dd49c8d57fedec73b384d5fd7610334aa537e97faee74ce2d99f5782e53f07.jpg",
+      "sha256": "31dd49c8d57fedec73b384d5fd7610334aa537e97faee74ce2d99f5782e53f07",
+      "bytes": 633024
+    },
+    {
+      "path": "assets/image-supplements/694eb5c9dd2742e7c408502bea0e7e9ca2c5829d3750e13ae57f68af4913a715.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-694eb5c9dd2742e7c408502bea0e7e9ca2c5829d3750e13ae57f68af4913a715.jpg",
+      "sha256": "694eb5c9dd2742e7c408502bea0e7e9ca2c5829d3750e13ae57f68af4913a715",
+      "bytes": 284039
+    },
+    {
+      "path": "assets/image-supplements/45bf8dbb594b989795ccb4184f87342dd7eceaab471ff63f2f3a2a50a18f525d.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-45bf8dbb594b989795ccb4184f87342dd7eceaab471ff63f2f3a2a50a18f525d.jpg",
+      "sha256": "45bf8dbb594b989795ccb4184f87342dd7eceaab471ff63f2f3a2a50a18f525d",
+      "bytes": 205946
+    },
+    {
+      "path": "assets/image-supplements/ffb3b350f495385aae42d51964f8e3d7f7c01d3d03fffed7e492abb1217ba870.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-ffb3b350f495385aae42d51964f8e3d7f7c01d3d03fffed7e492abb1217ba870.jpg",
+      "sha256": "ffb3b350f495385aae42d51964f8e3d7f7c01d3d03fffed7e492abb1217ba870",
+      "bytes": 308154
+    },
+    {
+      "path": "assets/image-supplements/6a41b24f9ad711b4564101f2a8ed03917252776697108df86fe198c55036306d.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-6a41b24f9ad711b4564101f2a8ed03917252776697108df86fe198c55036306d.jpg",
+      "sha256": "6a41b24f9ad711b4564101f2a8ed03917252776697108df86fe198c55036306d",
+      "bytes": 334054
+    },
+    {
+      "path": "assets/image-supplements/d9c8f4f115bea01b971c857aa72e1d252a2d079ac499bb3bc8ac555898d7a97b.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-d9c8f4f115bea01b971c857aa72e1d252a2d079ac499bb3bc8ac555898d7a97b.jpg",
+      "sha256": "d9c8f4f115bea01b971c857aa72e1d252a2d079ac499bb3bc8ac555898d7a97b",
+      "bytes": 425102
+    },
+    {
+      "path": "assets/image-supplements/9ecc4a68a7efdd1a28f17a9786c8741734e8a1b4d83539e8f67dddb308335ad1.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-9ecc4a68a7efdd1a28f17a9786c8741734e8a1b4d83539e8f67dddb308335ad1.jpg",
+      "sha256": "9ecc4a68a7efdd1a28f17a9786c8741734e8a1b4d83539e8f67dddb308335ad1",
+      "bytes": 375379
+    },
+    {
+      "path": "assets/image-supplements/ae6c3897379a3d373db0946e0f9cb780f363b963743e65c676c4cdf0e18d2f11.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-ae6c3897379a3d373db0946e0f9cb780f363b963743e65c676c4cdf0e18d2f11.jpg",
+      "sha256": "ae6c3897379a3d373db0946e0f9cb780f363b963743e65c676c4cdf0e18d2f11",
+      "bytes": 628794
+    },
+    {
+      "path": "assets/image-supplements/7b45a5cf71616b660376fe80b4543fd852b62f8a7f3ab2b818ce271dc51b76f4.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-7b45a5cf71616b660376fe80b4543fd852b62f8a7f3ab2b818ce271dc51b76f4.jpg",
+      "sha256": "7b45a5cf71616b660376fe80b4543fd852b62f8a7f3ab2b818ce271dc51b76f4",
+      "bytes": 563636
+    },
+    {
+      "path": "assets/image-supplements/426889a46b6cff88520db9b78d6de89fd9f08dcda7f25feb6317e9e6e8734b34.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-426889a46b6cff88520db9b78d6de89fd9f08dcda7f25feb6317e9e6e8734b34.jpg",
+      "sha256": "426889a46b6cff88520db9b78d6de89fd9f08dcda7f25feb6317e9e6e8734b34",
+      "bytes": 535729
+    },
+    {
+      "path": "assets/image-supplements/2cebe933b945607a68a9a8a8bfd3fef6b9348868ee2bb5a3c022d91fe0bb4d83.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-2cebe933b945607a68a9a8a8bfd3fef6b9348868ee2bb5a3c022d91fe0bb4d83.jpg",
+      "sha256": "2cebe933b945607a68a9a8a8bfd3fef6b9348868ee2bb5a3c022d91fe0bb4d83",
+      "bytes": 537643
+    },
+    {
+      "path": "assets/image-supplements/975844b43330d3c3bc581c90349351e716a893ace33a5981c70697d646b80066.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-975844b43330d3c3bc581c90349351e716a893ace33a5981c70697d646b80066.jpg",
+      "sha256": "975844b43330d3c3bc581c90349351e716a893ace33a5981c70697d646b80066",
+      "bytes": 799194
+    },
+    {
+      "path": "assets/image-supplements/5ecf7d29cc6ed5c9ce369dfbe294bb53be6084d2c3a0f9f7f84d6847af953185.jpg",
+      "url": "https://github.com/LoZazaMastro/Pixel-Museum/releases/download/database-2026.12.25-r7/database-7-5ecf7d29cc6ed5c9ce369dfbe294bb53be6084d2c3a0f9f7f84d6847af953185.jpg",
+      "sha256": "5ecf7d29cc6ed5c9ce369dfbe294bb53be6084d2c3a0f9f7f84d6847af953185",
+      "bytes": 1746034
     }
   ]
 }

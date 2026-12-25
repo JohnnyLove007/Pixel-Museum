@@ -3,14 +3,14 @@
     {
       "path": "content/catalog.json",
       "archive": "content/catalog.json.gz",
-      "sha256": "7d4f76d925c3a66a1620d6401274290c35e1c97406ba17454531048096c2196e",
-      "bytes": 61808383
+      "sha256": "3d317dc10b5f1bb9900802a77f539b01d66b00208128c0fa68738cc3a35f9804",
+      "bytes": 61853118
     },
     {
       "path": "content/credits.json",
       "archive": "content/credits.json.gz",
-      "sha256": "300162c224f74243d0f3b7eda48aca02481c995ecbc86e6702737903b04b6f00",
-      "bytes": 50999406
+      "sha256": "971fec4976961a3a63ee4c49a7de07f00b06795f1a5d7472ab04152426b012fa",
+      "bytes": 51029682
     },
     {
       "path": "content/expansion/acmi-works.tsv",
@@ -27,26 +27,26 @@
     {
       "path": "content/museum-locales/de.json",
       "archive": "content/museum-locales/de.json.gz",
-      "sha256": "53a8e94c5d9490b817f2ded7f9060993c12c22eae8179e2e8e891251513ed814",
-      "bytes": 64156452
+      "sha256": "958074101c2b373cde3c08861c1ca61a5a6ec3026252eaeb3f72b2173452561a",
+      "bytes": 64175426
     },
     {
       "path": "content/museum-locales/es.json",
       "archive": "content/museum-locales/es.json.gz",
-      "sha256": "9ffac540a55f4b0113b19696c6cc67e69075a3dbfbfd06c6b10a7f17972e98ef",
-      "bytes": 50500985
+      "sha256": "b7306529c88cf00a7f60bf29b8ff6dbaa45aef00203494d67bbd1344807c1769",
+      "bytes": 50519581
     },
     {
       "path": "content/museum-locales/fr.json",
       "archive": "content/museum-locales/fr.json.gz",
-      "sha256": "df2b769a5238de710e56f383e684549d1ebf0335693e079441b67239515d0527",
-      "bytes": 57493634
+      "sha256": "28646cc1532df5eb5fa40cb2377d2d786702ac63475e3ba657738641113abb54",
+      "bytes": 57512833
     },
     {
       "path": "content/museum-locales/it.json",
       "archive": "content/museum-locales/it.json.gz",
-      "sha256": "97855d95ffb151f02e4b36e77982ba62b20dba52a5f794ca36ed1b949a516a73",
-      "bytes": 43811431
+      "sha256": "7e1da94b0ea4aa6ff6f3626cc321a1989dfaf7d0e48d55476e53cd220eb6b9e7",
+      "bytes": 43829645
     }
   ]
 }
