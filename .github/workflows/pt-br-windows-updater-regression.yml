@@ -24,4 +24,9 @@ jobs:
         run: rustup toolchain install 1.95.0 --profile minimal
       - name: Run PT-BR descriptor and receipt acceptance regression
         shell: pwsh
-        run: cargo +1.95.0 test --locked --manifest-path installer/Cargo.toml accepts_brazilian_portuguese_update_descriptor_and_receipts -- --nocapture
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP "pt-updater-test"
+          New-Item -ItemType Directory -Path $work -Force | Out-Null
+          Copy-Item installer $work -Recurse
+          if (Test-Path LICENSE) { Copy-Item LICENSE $work }
+          cargo +1.95.0 test --locked --manifest-path "$work/installer/Cargo.toml" accepts_brazilian_portuguese_update_descriptor_and_receipts -- --nocapture
