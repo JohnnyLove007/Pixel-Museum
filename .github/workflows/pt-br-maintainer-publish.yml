@@ -1,0 +1,58 @@
+name: Publish validated PT-BR review to existing PR
+on:
+  push:
+    branches: [ci/pt-br-maintainer-review]
+    paths: ['.github/workflows/pt-br-maintainer-publish.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ci
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/review3-final-delta.b64
+            /tools/review3-publish.py
+            /tools/verify-pt-catalog-review.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          path: target
+          ref: 8ff8254fc4fb5fec3ad63ce93a99db1b44465a0d
+          sparse-checkout: |
+            /source-data.json
+            /content/catalog.json.gz
+            /content/human-history.json
+            /content/museum-locales/pt.json
+            /tools/project-reviewed-locales.py
+            /tests/localization/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: review3-candidate
+          path: candidate
+          repository: JohnnyLove007/Pixel-Museum
+          run-id: 51888924386
+          github-token: ${{ github.token }}
+      - name: Apply reviewed delta and validate original source
+        run: |
+          python3 ci/tools/review3-publish.py
+          python3 target/tests/localization/verify-pt-catalog-review.py
+      - name: Commit and push to existing PR only
+        working-directory: target
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 8ff8254fc4fb5fec3ad63ce93a99db1b44465a0d
+          test "$(git ls-remote origin refs/heads/feature/pt-br-localization | cut -f1)" = "$(git rev-parse HEAD)"
+          git add content/museum-locales/pt.json tests/localization/verify-pt-catalog-review.py
+          git diff --cached --check
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Address catalog review: preserve structure, names and complete awards lists"
+          git push origin HEAD:feature/pt-br-localization
