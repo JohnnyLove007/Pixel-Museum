@@ -1,0 +1,122 @@
+name: PT-BR maintainer feedback revision
+on:
+  push:
+    branches: [ci/pt-br-maintainer-review]
+    paths: ['.github/workflows/pt-br-maintainer-review.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ptbr-maintainer-review
+  cancel-in-progress: true
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ci
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/review3*
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6de331b0cf87395450b78750a131e9478f1f326d
+          path: target
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source-data.json
+            /content/catalog.json.gz
+            /content/human-history.json
+            /tools/project-reviewed-locales.py
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptbr-grammar-review-candidate
+          repository: JohnnyLove007/Pixel-Museum
+          run-id: 51661206096
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Reconstruct the validated revision 02 and inventory source names, lists and truncation risks
+        run: python3 ci/tools/review3-catalog.py prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review3-input
+          path: input
+          retention-days: 14
+  translate:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ci
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/review3*
+            /tools/pt-br-full-catalog.py
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: review3-input
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptbr-model
+          repository: JohnnyLove007/Pixel-Museum
+          run-id: 51648727410
+          github-token: ${{ github.token }}
+          path: model
+      - name: Install pinned CPU inference dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check ctranslate2==4.6.0 transformers==4.52.4 sentencepiece==0.2.0 sacremoses==0.1.1
+      - name: Reconstruct and check sentences with original names
+        run: .venv/bin/python ci/tools/review3-catalog.py translate --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review3-part-${{ matrix.shard }}
+          path: parts
+          retention-days: 14
+  finalize:
+    needs: translate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ci
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/review3*
+            /tools/project-reviewed-locales.py
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: review3-input
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: review3-part-*
+          merge-multiple: true
+          path: parts
+      - name: Validate complete source-bound catalog
+        run: python3 ci/tools/review3-catalog.py finalize
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review3-candidate
+          path: output
+          if-no-files-found: error
+          retention-days: 14
