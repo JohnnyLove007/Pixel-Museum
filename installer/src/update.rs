@@ -263,7 +263,7 @@ impl Descriptor {
             "Invalid update hash or archive size"
         );
         ensure!(
-            ["en", "it", "fr", "de", "es"].contains(&self.language.as_str())
+            ["en", "it", "fr", "de", "es", "pt"].contains(&self.language.as_str())
                 && self.restart
                 && self.parent_pid != 0
                 && self.parent_creation_time != 0,
@@ -883,7 +883,7 @@ pub(crate) fn apply_from_setup(
 }
 
 fn localized(language: &str, success: bool, rolled_back: bool) -> String {
-    let index = ["en", "it", "fr", "de", "es"]
+    let index = ["en", "it", "fr", "de", "es", "pt"]
         .iter()
         .position(|l| *l == language)
         .unwrap_or(0);
@@ -894,6 +894,7 @@ fn localized(language: &str, success: bool, rolled_back: bool) -> String {
             "Pixel Museum a été mis à jour.",
             "Pixel Museum wurde aktualisiert.",
             "Pixel Museum se ha actualizado.",
+            "O Pixel Museum foi atualizado.",
         ][index]
             .into();
     }
@@ -903,6 +904,7 @@ fn localized(language: &str, success: bool, rolled_back: bool) -> String {
         "La mise à jour a échoué. Fermez Pixel Museum et réessayez. Vérifiez l'espace libre et les droits d'écriture du dossier de l'application.",
         "Das Update konnte nicht angewendet werden. Schließe Pixel Museum und versuche es erneut. Prüfe freien Speicherplatz und Schreibrechte im App-Ordner.",
         "No se pudo aplicar la actualización. Cierra Pixel Museum e inténtalo de nuevo. Comprueba el espacio libre y los permisos de escritura de la carpeta.",
+        "Não foi possível aplicar a atualização. Feche o Pixel Museum e tente novamente. Verifique o espaço livre e as permissões de gravação da pasta do aplicativo.",
     ][index];
     let restored = [
         "The previous version was restored.",
@@ -910,6 +912,7 @@ fn localized(language: &str, success: bool, rolled_back: bool) -> String {
         "La version précédente a été restaurée.",
         "Die vorherige Version wurde wiederhergestellt.",
         "Se ha restaurado la versión anterior.",
+        "A versão anterior foi restaurada.",
     ][index];
     if rolled_back {
         format!("{restored} {base}")
