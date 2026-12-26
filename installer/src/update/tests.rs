@@ -696,3 +696,18 @@ fn setup_upgrade_real_release_in_sandbox() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn accepts_brazilian_portuguese_update_descriptor_and_receipts() {
+    let mut f = Fixture::new();
+    for language in ["en", "it", "fr", "de", "es", "pt"] {
+        f.descriptor.language = language.into();
+        f.descriptor.validate().unwrap();
+    }
+    f.descriptor.language = "xx".into();
+    assert!(f.descriptor.validate().is_err());
+    assert_eq!(localized("pt", true, false), "O Pixel Museum foi atualizado.");
+    assert!(localized("pt", false, false).starts_with("Não foi possível aplicar a atualização."));
+    assert!(localized("pt", false, true).starts_with("A versão anterior foi restaurada."));
+    assert_eq!(localized("xx", true, false), localized("en", true, false));
+}
