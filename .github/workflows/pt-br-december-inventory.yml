@@ -1,0 +1,64 @@
+name: Inspect December database text changes
+on:
+  push:
+    branches: [ci/pt-br-maintainer-review]
+    paths: ['.github/workflows/pt-br-december-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 842e96c306879e1458ac95e5a68466e299f972af
+          path: previous
+          filter: blob:none
+          sparse-checkout: |
+            /content/museum-locales/pt.json
+            /tools/project-reviewed-locales.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: LoZazaMastro/Pixel-Museum
+          ref: 240d8f0059991232ee223ec01c4f6667618da241
+          path: upstream
+          filter: blob:none
+          sparse-checkout: |
+            /source-data.json
+            /content/catalog.json.gz
+            /content/human-history.json
+            /docs/database-update.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Compare current source fields with PT-BR provenance
+        run: |
+          python3 - <<'PY'
+          import gzip,hashlib,json,runpy
+          from pathlib import Path
+          def read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
+          registry=read('upstream/source-data.json')
+          row=next(v for v in registry['compressed_files'] if v['path']=='content/catalog.json')
+          raw=gzip.decompress(Path('upstream',row['archive']).read_bytes())
+          assert len(raw)==row['bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256']
+          catalogs=[json.loads(raw),read('upstream/content/human-history.json')]
+          doc=read('previous/content/museum-locales/pt.json')
+          projection=runpy.run_path('previous/tools/project-reviewed-locales.py')
+          owners={}
+          for c in catalogs:
+              for e in c['entries']:
+                  for i,o in enumerate([e,*e.get('editorial_features',[])]):
+                      assert o['id'] not in owners
+                      owners[o['id']]={'fields':projection['source_fields'](o),'sha':projection['source_hash'](o),'kind':o.get('kind',e.get('kind','')),'feature':i>0}
+          missing=sorted(set(owners)-set(doc['entries']))
+          stale=sorted(k for k,v in doc['entries'].items() if k in owners and v['provenance']['source_fields_sha256']!=owners[k]['sha'])
+          removed=sorted(set(doc['entries'])-set(owners))
+          report={'total':len(owners),'missing':missing,'stale':stale,'removed':removed,'owners':{k:owners[k] for k in missing+stale}}
+          Path('december-inventory.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print('TEXT_INVENTORY',json.dumps(report,ensure_ascii=False,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: december-inventory
+          path: december-inventory.json
