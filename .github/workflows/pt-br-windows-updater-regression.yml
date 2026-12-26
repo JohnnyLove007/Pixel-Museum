@@ -1,0 +1,27 @@
+name: Windows PT-BR updater regression
+on:
+  push:
+    branches: [ci/pt-br-maintainer-review]
+    paths: ['.github/workflows/pt-br-windows-updater-regression.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8ff8254fc4fb5fec3ad63ce93a99db1b44465a0d
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /installer/
+            /LICENSE
+          persist-credentials: false
+      - name: Install project Rust toolchain
+        shell: pwsh
+        run: rustup toolchain install 1.95.0 --profile minimal
+      - name: Run PT-BR descriptor and receipt acceptance regression
+        shell: pwsh
+        run: cargo +1.95.0 test --locked --manifest-path installer/Cargo.toml accepts_brazilian_portuguese_update_descriptor_and_receipts -- --nocapture
