@@ -1,0 +1,48 @@
+name: PT-BR revision 06 text inventory
+on:
+  push:
+    branches: [ci/pt-br-maintainer-review]
+    paths: ['.github/workflows/pt-br-revision06-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5460b8ca1ebeb5bcda27ee6ff54851f6659ddde7
+          sparse-checkout: |
+            /source-data.json
+            /content/catalog.json.gz
+            /content/human-history.json
+            /content/museum-locales/pt.json
+            /tools/project-reviewed-locales.py
+            /tests/localization/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - name: Extract text-only catalog pairs
+        shell: bash
+        run: |
+          python tests/localization/verify-pt-catalog-review.py
+          mkdir inventory
+          python - <<'PY'
+          import gzip, json, hashlib, runpy, pathlib
+          p=runpy.run_path('tools/project-reviewed-locales.py')
+          cats=[json.loads(gzip.decompress(pathlib.Path('content/catalog.json.gz').read_bytes())),json.load(open('content/human-history.json'))]
+          owners={}
+          for c in cats:
+              for e in c['entries']:
+                  for n,o in enumerate([e,*e.get('editorial_features',[])]):
+                      owners[o['id']]={**p['source_fields'](o),'kind':o.get('kind',e.get('kind','')),'feature':n>0}
+          pathlib.Path('inventory/en.json').write_text(json.dumps(owners,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+          pathlib.Path('inventory/pt.json').write_bytes(pathlib.Path('content/museum-locales/pt.json').read_bytes())
+          print('owners',len(owners))
+          for f in pathlib.Path('inventory').iterdir():
+              print(f, f.stat().st_size, hashlib.sha256(f.read_bytes()).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pt-br-revision06-text-inventory
+          path: inventory/
+          retention-days: 3
